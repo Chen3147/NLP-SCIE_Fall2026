@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>知序 · 数据结构答疑</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:flex;height:100dvh;color:#192f32;background:#fcfdfb;font:16px/1.7 "Microsoft YaHei",sans-serif}button,textarea,input{font:inherit;color:inherit}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border-radius:10px;padding:9px 12px;font-size:14px}button:hover{background:#e6eeeb}button:disabled{opacity:.55;cursor:default}a{color:#126659;text-decoration:none}a:hover{text-decoration:underline}svg{flex:none;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+aside{width:254px;display:flex;flex-direction:column;background:#f0f4f1;border-right:1px solid #e1e9e4;padding:22px 16px 17px;gap:8px}.brand{display:flex;align-items:center;gap:11px;font-size:23px;font-weight:700;padding:0 8px;margin-bottom:20px}.mark{background:#125e50;display:grid;place-items:center;width:36px;height:36px;color:white;border-radius:12px}.mark svg{width:24px;height:24px}.primary{color:white;background:#126754}.primary:hover{background:#0a5144}aside button{justify-content:flex-start;font-size:15px}#new{padding:12px 15px}aside small{margin-left:auto;color:#607970}.label{margin:18px 11px 4px;font-size:13px;color:#647a72}#history{flex:1;overflow:auto}.entry{display:flex;border-radius:9px;margin-bottom:3px}.entry.on{background:#deeae4;color:#0c5949}.entry button:first-child{flex:1;min-width:0;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left;font-size:14px}.entry button:last-child{padding:5px;opacity:.55}aside footer{border-top:1px solid #d9e3dc;padding-top:10px}footer button{width:100%}
+main{flex:1;min-width:0;display:flex;flex-direction:column}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:18px 30px;border-bottom:1px solid #ebefeb;height:74px}header b{font-weight:600}header span{font-size:14px;color:#647771}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;background:#d89c46}.ready{background:#259c74}#menu{display:none}#scroll{flex:1;overflow:auto;scrollbar-gutter:stable both-edges}.wrap{max-width:830px;width:91%;margin:auto}#welcome{text-align:center;padding:clamp(20px,7vh,90px) 0 16px}#art{width:265px;height:144px;max-width:90%}h1{font-size:clamp(27px,3.3vw,39px);letter-spacing:1px;margin:10px 0 3px}p{margin:0;color:#657772}.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:35px 0 0}.ideas button{border:1px solid #dfe6e2;box-shadow:0 3px 7px #152e2404;flex-direction:column;align-items:flex-start;text-align:left;background:white;padding:18px;font-size:15px;line-height:1.6;justify-content:flex-start;border-radius:15px}.ideas button:hover{border-color:#75af9d;background:#f5fbf7}.ideas b{display:flex;align-items:center;gap:8px;color:#126754;font-size:14px}.ideas button:nth-child(2) b{color:#4269a9}.ideas button:last-child b{color:#a66925}
+.compose{padding:14px 0 18px}.input{background:white;border:1px solid #d0dcd6;border-radius:21px;box-shadow:0 5px 24px #2046350d;padding:16px 17px 12px}.input:focus-within{border-color:#63a792}textarea{border:0;resize:none;width:100%;height:55px;outline:none;background:none;padding:0 3px}textarea::placeholder{color:#85948e}.hint,small{font-size:13px;color:#687d76}.hint{display:flex;align-items:center;gap:8px}.send{border-radius:13px;width:41px;height:41px}#tip{text-align:center;margin-top:10px;font-size:13px;color:#6a7c75}.ask{white-space:pre-wrap;background:#e4f1ea;border-radius:17px 17px 3px 17px;width:fit-content;max-width:88%;padding:12px 18px;margin:27px 0 24px auto}.reply{padding:0 3px 20px;overflow-wrap:anywhere}.reply b{display:flex;gap:9px;align-items:center;margin-bottom:10px}.reply .mark{width:26px;height:26px;border-radius:8px}.reply svg{width:17px}.text,pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.9}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tools button{font-size:14px;border:1px solid #dce6df;padding:6px 11px;color:#30685a}.error{color:#914515}dialog{border:1px solid #dce5df;border-radius:20px;color:inherit;max-width:92vw;width:600px;padding:22px;max-height:82dvh}dialog::backdrop{background:#10292364}dialog h2{font-size:19px;margin:0}#inside{margin-top:12px}details,.pdf{display:block;padding:12px 0;border-bottom:1px solid #e3eae6}summary{cursor:pointer;font-size:15px}pre{font-size:14px;background:#f2f6f3;padding:12px;border-radius:9px}input{width:100%;padding:10px;border:1px solid #ccd9d1;border-radius:10px;margin:14px 0}#empty{padding:6px 12px;font-size:14px;color:#75877f}.loading{color:#14705d}#shade{display:none}
+@media(max-width:820px){aside{display:none;position:fixed;z-index:3;height:100%}body.open aside{display:flex}body.open #shade{display:block;position:fixed;inset:0;background:#112d2344;z-index:2}#menu{display:flex}header{height:58px;padding:8px 12px}header span{font-size:12px}.ideas{grid-template-columns:1fr;margin:18px 0;gap:7px}.ideas button{flex-direction:row;padding:12px;align-items:center;font-size:14px}.ideas b{white-space:nowrap}#art{height:95px}#welcome{padding:15px 0 0}.compose{padding:5px 0 9px}.wrap{width:92%}#scroll{scrollbar-gutter:auto}#tip{font-size:12px}header .sep{display:none}textarea{height:42px}}
+@media(max-height:690px){#art{display:none}#welcome{padding-top:18px}h1{margin-top:0}.ideas{margin-top:16px}}
+@media(max-height:580px) and (max-width:820px){#welcome{padding-top:9px}#welcome p{display:none}.ideas{margin-top:11px}.ideas button{padding:10px}.input{padding:10px 13px}.compose{padding-bottom:5px}}
+</style>
+<div id="shade" onclick="closeMenu()"></div>
+<aside><div class="brand"><span class="mark" data-icon="logo"></span>知序</div>
+<button id="new" class="primary" onclick="startChat()" data-icon="plus">新建对话</button>
+<button onclick="library()" data-icon="book">课程资料<small id="count"></small></button>
+<div class="label">历史对话</div><div id="history"></div>
+<footer><button onclick="settings()" data-icon="settings">模型设置<small id="keyStatus"></small></button></footer></aside>
+<main><header><div class="row"><button id="menu" aria-label="打开侧栏" data-icon="menu" onclick="document.body.classList.add('open')"></button><b>数据结构</b><span class="sep">/　课程答疑</span></div><span id="status" role="status">正在连接…</span></header>
+<div id="scroll"><div class="wrap" id="body"></div></div>
+<div class="wrap compose"><div class="input"><textarea id="question" maxlength="1500" placeholder="输入你的数据结构问题…" aria-label="输入问题"></textarea>
+<div class="row"><span class="hint" data-icon="layers">检索 20 段 · 重排选 7 段</span><button class="primary send" id="send" data-icon="send" aria-label="发送问题" onclick="ask()" disabled></button></div></div><p id="tip">Enter 发送 · Shift + Enter 换行</p></div></main>
+<dialog id="dialog"><div class="row"><h2 id="title"></h2><button onclick="dialog.close()" aria-label="关闭" data-icon="x"></button></div><div id="inside"></div></dialog>
+<template id="home"><div id="welcome">
+<svg id="art" viewBox="0 0 265 144" aria-hidden="true">
+<defs><pattern id="dots" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".8" fill="#c1d9cf" stroke="none"/></pattern></defs>
+<rect x="10" y="6" width="245" height="123" fill="url(#dots)" stroke="none"/>
+<g stroke="#196454" stroke-width="2"><ellipse cx="131" cy="132" rx="94" ry="6" fill="#dce9e1" stroke="none"/>
+<path fill="#207968" d="M44 87L122 98Q132 102 142 98L220 87V124L143 135Q132 140 121 135L44 124Z"/>
+<path fill="#d7ede3" d="M49 81L132 101L215 81V119L132 133L49 119Z"/>
+<path fill="#fffef6" d="M55 74Q96 70 132 98Q164 70 209 74V114Q168 110 132 133Q94 110 55 114Z"/>
+<path d="M132 98V132M64 87Q96 86 120 103M64 96Q96 95 120 112M144 103Q171 85 200 87M144 112Q174 95 200 96" stroke="#91bda9"/>
+<path d="M132 25V35M132 35L94 51M132 35L170 51M94 51L74 72M94 51L114 72M170 51L150 72M170 51L190 72"/>
+<g fill="#c3e3cf"><circle cx="94" cy="51" r="10"/><circle cx="170" cy="51" r="10"/></g>
+<circle cx="132" cy="20" r="12" fill="#efb364"/><g fill="#fffdf3"><circle cx="74" cy="72" r="6"/><circle cx="114" cy="72" r="6"/><circle cx="150" cy="72" r="6"/><circle cx="190" cy="72" r="6"/></g>
+<path d="M53 36v14m-7-7h14M206 24v10m-5-5h10M232 64v8m-4-4h8" stroke="#d59544" stroke-width="2.6"/></g></svg>
+<h1>今天想弄懂什么？</h1><p>从数据结构课件中查找答案，随时核对原文。</p>
+<div class="ideas"><button data-q="一棵二叉树满足哪些条件才是完全二叉树？"><b data-icon="tree">概念辨析</b>什么是完全二叉树？</button><button data-q="堆排序的具体步骤是什么？"><b data-icon="steps">算法步骤</b>堆排序怎么做？</button><button data-q="顺序栈和链栈的时间复杂度与空间开销有什么区别？"><b data-icon="compare">对比理解</b>顺序栈和链栈有什么区别？</button></div></div></template>
+<script>
+const $=id=>document.getElementById(id);
+const paths={logo:'M3 5Q8 4 12 8Q16 4 21 5V19Q16 18 12 21Q8 18 3 19Z M12 8V21 M8 2L12 5L16 2',plus:'M5 12H19M12 5V19',book:'M4 4H19V20H4ZM8 4V20M12 9H16',settings:'M3 7H8M12 7H21M3 17H13M17 17H21M8 4V10H12V4ZM13 14V20H17V14Z',menu:'M3 6H21M3 12H21M3 18H21',layers:'M2 8L12 3L22 8L12 13ZM2 12L12 17L22 12M2 16L12 21L22 16',send:'M12 20V4M5 11L12 4L19 11',x:'M6 6L18 18M18 6L6 18',tree:'M9 2H15V8H9ZM12 8V12M5 16V12H19V16M2 16H8V22H2ZM16 16H22V22H16Z',steps:'M3 5H5M9 5H21M3 12H5M9 12H21M3 19H5M9 19H21',compare:'M3 7H21L17 3M21 17H3L7 21'};
+function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>'}
+function icons(){document.querySelectorAll('[data-icon]').forEach(el=>{el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon));el.removeAttribute('data-icon')})}
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const pdf=(name,p=1)=>'/pdf/'+encodeURIComponent(name)+'#page='+p;
+let state={},chats=[],active=null,waiting=false;
+try{chats=JSON.parse(localStorage.getItem('zhixu-history')||'[]')}catch{}
+function store(){try{localStorage.setItem('zhixu-history',JSON.stringify(chats))}catch{$('tip').textContent='本机存储空间不足，请清理旧对话。'}}
+function closeMenu(){document.body.classList.remove('open')}
+function popup(title,content){
+ closeMenu();$('title').textContent=title;$('inside').innerHTML=content;$('dialog').showModal();$('dialog').scrollTop=0
+}
+async function post(path,data){
+ const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Course':'1'},body:JSON.stringify(data)});
+ return r.json()
+}
+function library(){
+ popup('课程资料 · '+state.files.length+' 份',state.files.map(f=>'<a class="pdf" target="_blank" rel="noopener" href="'+pdf(f)+'">'+esc(f)+'</a>').join('')+'<small>增删或修改课件后，请重新启动服务。</small>')
+}
+function settings(){
+ const supported=typeof state.remembered==='boolean';
+ const note=!supported?'旧服务尚在运行。请关闭原服务窗口，重新启动后刷新。':state.storage_error?'无法读取保存的密钥，请重新输入或清除。':'取消勾选并保存将删除本机副本，仅本次使用。';
+ popup('模型设置','<b>GPT-6.2 Sol</b><p>直接提取课件定义时无需密钥。其他问题和精选的 7 段课件将发送给 OpenAI API，按用量计费。</p>'+
+ '<input type="password" autocomplete="off" id="token" maxlength="1000" placeholder="'+(state.configured?'已配置，留空沿用当前密钥':'粘贴 OpenAI API 密钥')+'">'+
+ '<label style="display:flex;align-items:center;gap:9px;margin:16px 0"><input id="remember" type="checkbox" style="width:17px;height:17px;margin:0" '+(state.remembered?'checked ':'')+(supported?'':'disabled')+'>在这台电脑上记住密钥（Windows 账户加密）</label>'+
+ '<small id="msg">'+note+'</small><div class="row"><button onclick="setKey(true)">清除密钥</button><button class="primary" onclick="setKey(false)">保存</button></div>')
+}
+async function setKey(clear){
+ const key=clear?'':$('token').value.trim();
+ if(!key&&!clear&&!state.configured){$('msg').textContent='请输入密钥';return}
+ const remember=!clear&&$('remember').checked;
+ try{
+  const result=await post('/key',{key,remember,reuse:!key&&!clear});
+  if(result.error){$('msg').textContent=result.error;return}
+  Object.assign(state,result);$('inside').replaceChildren();$('dialog').close();statusUI()
+ }catch{$('msg').textContent='连接失败，请检查服务'}
+}
+$('dialog').onclose=()=>{$('inside').replaceChildren()};
+function statusUI(){
+ $('send').disabled=waiting||!state.ready;
+ $('count').textContent=(state.files||[]).length+' 份';
+ $('status').innerHTML='<i class="dot '+(state.ready?'ready':'')+'"></i>'+esc(state.status);
+ $('keyStatus').textContent=state.remembered?'已记住':state.configured?'已配置':'待设置'
+}
+async function poll(){
+ try{state=await (await fetch('/state')).json()}catch{state={files:[],status:'请重新启动本地服务'}}
+ if(state.ready&&!state.build){
+   state.ready=false;state.failed=true;state.status='旧版服务 · 请打开新版';
+   $('tip').innerHTML='<a href="http://127.0.0.1:17837/" target="_blank" rel="noopener">打开新版答疑</a> · 如未启动，请双击「启动课程答疑」';
+ }
+ statusUI();if(!state.ready&&!state.failed)setTimeout(poll,1800)
+}
+function startChat(){active=null;$('question').value='';closeMenu();render();$('question').focus()}
+function removeChat(i){
+ if(chats[i].turns.some(t=>t.pending))return alert('请等待当前回答完成。');
+ if(!confirm('删除这条本机对话记录？'))return;
+ if(active===chats[i])active=null;
+ chats.splice(i,1);store();render()
+}
+function showRefs(i){
+ const refs=active.turns[i].refs;
+ popup('检索依据 · '+refs.length+' 段','<p>按重排序结果排列，点击页码打开课件。</p>'+refs.map((r,n)=>'<details '+(n===0?'open':'')+'><summary>'+(n+1)+'　'+esc(r.source)+' · 第 '+r.page+' 页　<small>原第 '+r.rank+' 名</small></summary><pre>'+esc(r.text)+'</pre><a target="_blank" rel="noopener" href="'+pdf(r.source,r.page)+'">打开第 '+r.page+' 页</a></details>').join(''))
+}
+function readableAnswer(text){
+ // 只处理有成对 LaTeX 标记的行内公式，保留函数自身的括号。
+ return text.replace(/\\\((.*?)\\\)/g,(original,body)=>{
+  const math=body.trim()
+   .replace(/\\mathcal\{O\}/g,'O')
+   .replace(/([a-zA-Z0-9])\\(log|ln|lg)\b/g,'$1 $2')
+   .replace(/\\(log|ln|lg)\b/g,'$1')
+   .replace(/\\(Theta|Omega|cdot|times)\b/g,(_,cmd)=>({Theta:'Θ',Omega:'Ω',cdot:'·',times:'×'})[cmd])
+   .replace(/\\[,;: ]/g,' ')
+   .replace(/\^(?:\{([0-9]+)\}|([0-9]+))/g,(_,a,b)=>(a||b).replace(/\d/g,n=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[n]));
+  return !math || /[\\{}]/.test(math)?original:math;
+ });
+}
+function output(t){
+ return esc(readableAnswer(t.answer)).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/《([^《》\n]+\.pdf)》\s*第\s*(\d+)\s*页/g,(all,file,p)=>{
+  const ref=t.refs.find(r=>esc(r.source)===file&&r.page===Number(p));
+  return ref?'<a target="_blank" rel="noopener" href="'+pdf(ref.source,p)+'">'+all+'</a>':all
+ })
+}
+function render(){
+ $('history').innerHTML=chats.map((chat,i)=>'<div class="entry '+(chat===active?'on':'')+'"><button onclick="selectChat('+i+')">'+esc(chat.turns[0].q)+'</button><button aria-label="删除对话" onclick="removeChat('+i+')">'+icon('x')+'</button></div>').join('')||'<div id="empty">还没有对话</div>';
+ $('body').innerHTML=!active?$('home').innerHTML:active.turns.map((t,i)=>{
+ const text=t.pending?'<div class="loading">正在检索课件、重排并整理答案…</div>':t.error?'<div class="error">'+esc(t.error)+'</div>':'<div class="text">'+output(t)+'</div>';
+ let actions='';
+ if(t.refs?.length)actions+='<button onclick="showRefs('+i+')">'+icon('book')+'查看 '+t.refs.length+' 段依据</button>';
+ if(t.error)actions+='<button onclick="settings()">模型设置</button><button onclick="ask('+i+')">重试</button>';
+ if(t.answer)actions+='<button onclick="copyAnswer(this,'+i+')">复制回答</button>';
+ if(t.method==='extract')actions+='<small>课件直接提取 · 未调用模型</small>';
+ else if(Number.isFinite(t.estimated_usd))actions+='<small title="按标准 API 单价估算，实际以账单为准">本次约 $'+t.estimated_usd.toFixed(5)+'</small>';
+ return '<div class="ask">'+esc(t.q)+'</div><div class="reply"><b><span class="mark">'+icon('logo')+'</span>知序</b>'+text+'<div class="tools">'+actions+'</div></div>'
+ }).join('');
+ icons();$('scroll').scrollTop=active?$('scroll').scrollHeight:0;
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('question').value=b.dataset.q;$('question').focus()})
+}
+async function copyAnswer(b,i){try{await navigator.clipboard.writeText(readableAnswer(active.turns[i].answer));b.textContent='已复制'}catch{b.textContent='请选中文字复制'}}
+function selectChat(i){active=chats[i];closeMenu();render()}
+async function ask(retry){
+ if(waiting||!state.ready)return;
+ const q=retry===undefined?$('question').value.trim():active.turns[retry].q;
+ if(!q)return $('question').focus();
+ if(!active){active={turns:[]};chats.unshift(active)}
+ const chat=active,t={q,pending:true};
+ if(retry===undefined){chat.turns.push(t);$('question').value=''}else chat.turns[retry]=t;
+ waiting=true;statusUI();render();
+ try{Object.assign(t,await post('/ask',{q}))}catch{t.error='本地服务连接中断，请检查启动窗口。';poll()}
+ t.pending=false;waiting=false;store();statusUI();render();
+ if(active===chat){const replies=document.querySelectorAll('.reply');replies[chat.turns.indexOf(t)]?.scrollIntoView({block:'start'})}
+}
+$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask()}};
+for(const chat of chats)for(const t of chat.turns)if(t.pending){t.pending=false;t.error='上次回答未完成，请重试。'}
+render();poll()
+</script></html>
