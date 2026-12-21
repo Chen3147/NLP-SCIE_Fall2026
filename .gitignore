@@ -5,3 +5,9 @@ __pycache__/
 .env
 *.pyc
 .DS_Store
+.env.*
+!.env.example
+data/
+.pytest_cache/
+course_report/figures/fig[0-9]*.pdf
+course_report/figures/fig[0-9]*.svg

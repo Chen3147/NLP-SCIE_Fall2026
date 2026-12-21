@@ -1,0 +1,7 @@
+{
+  "status": "design_valid_not_executed",
+  "development_n": 30,
+  "test_n": 90,
+  "main_generation_request_cap": 270,
+  "new_api_requests": 0
+}

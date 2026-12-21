@@ -1,0 +1,100 @@
+{
+  "status": "passed",
+  "new_api_requests": 0,
+  "combined_pdf_pages": 5,
+  "input_hashes_verified": 7,
+  "source_statistics_verified": [
+    "test outcome counts and intervals",
+    "generation and grading costs",
+    "latency populations"
+  ],
+  "exports": [
+    {
+      "figure": "fig01_pipeline",
+      "width_mm": 182.88,
+      "height_mm": 87.63,
+      "png_pixels": [
+        4320,
+        2070
+      ],
+      "png_dpi": [
+        600.0,
+        600.0
+      ],
+      "pdf_true_type_fonts_embedded": true,
+      "svg_text_nodes": 15
+    },
+    {
+      "figure": "fig02_text_results",
+      "width_mm": 182.88,
+      "height_mm": 59.69,
+      "png_pixels": [
+        4320,
+        1410
+      ],
+      "png_dpi": [
+        600.0,
+        600.0
+      ],
+      "pdf_true_type_fonts_embedded": true,
+      "svg_text_nodes": 31
+    },
+    {
+      "figure": "fig03_cost_latency",
+      "width_mm": 182.88,
+      "height_mm": 73.66,
+      "png_pixels": [
+        4320,
+        1740
+      ],
+      "png_dpi": [
+        600.0,
+        600.0
+      ],
+      "pdf_true_type_fonts_embedded": true,
+      "svg_text_nodes": 31
+    },
+    {
+      "figure": "fig04_evidence_gate",
+      "width_mm": 182.88,
+      "height_mm": 73.66,
+      "png_pixels": [
+        4320,
+        1740
+      ],
+      "png_dpi": [
+        600.0,
+        600.0
+      ],
+      "pdf_true_type_fonts_embedded": true,
+      "svg_text_nodes": 34
+    },
+    {
+      "figure": "fig05_visual_case",
+      "width_mm": 182.88,
+      "height_mm": 92.71,
+      "png_pixels": [
+        4320,
+        2190
+      ],
+      "png_dpi": [
+        600.0,
+        600.0
+      ],
+      "pdf_true_type_fonts_embedded": true,
+      "svg_text_nodes": 10
+    }
+  ],
+  "visual_qa": {
+    "method": "Python previews of all five exports",
+    "checked": [
+      "panel labels",
+      "legends",
+      "numbers",
+      "font rendering",
+      "source crop"
+    ],
+    "status": "manually reviewed; automated bounds check also performed by plot_results.py"
+  },
+  "scope": "generic paper-style course-report figures; v2 performance not measured"
+}

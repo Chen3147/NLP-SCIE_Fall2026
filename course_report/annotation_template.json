@@ -1,0 +1,19 @@
+{
+  "id": "REPLACE_WITH_UNIQUE_ID",
+  "group_id": "REPLACE_WITH_CANONICAL_SLIDE_OR_CONNECTED_EVIDENCE_GROUP",
+  "split": "unassigned",
+  "category": "visual_layout",
+  "question": "",
+  "answerable": true,
+  "reference_answer": "",
+  "required_points": [],
+  "answer_keys": [],
+  "canonical_values": {},
+  "numeric_policy": "preserve_leading_zeros; separate_intermediate_and_final_values; declare_units_and_tolerance_per_field",
+  "evidence": [],
+  "requires_visual": true,
+  "reviewed": false,
+  "review_method": "unreviewed_draft",
+  "reviewer": "",
+  "notes": "Template only; not an evaluated sample. Each evidence item needs text plus sources with file, page, region and bbox. Equivalent slides in duplicate PDFs belong to the same group."
+}

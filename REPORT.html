@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>课程 RAG 实验报告</title><style>body{font:16px/1.8 system-ui;max-width:1050px;margin:40px auto;padding:24px;color:#17243b;background:#f8fafc}h1,h2{color:#164b75}table{border-collapse:collapse;width:100%;background:white}td,th{border:1px solid #ccd7e3;padding:9px;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0f5;padding:16px}h3{margin-top:32px}details{background:white;padding:12px}</style><h1>数据结构课程答疑 · 实验报告</h1><p>实际调用 DeepSeek 的两组实验，各 60 题，共 120 次问答流程。20 题开发集用于阈值与配置选择，40 题测试集用于最终报告。不是模拟数据。</p><p>本轮累计 API 请求 <b>163</b> 次，生成与评分合计 <b>153,722</b> token，包含断点重试的已知用量。重试前失败记录数：1，详见 benchmarks/full/summary.json 与 results.jsonl。</p><p>依据开发集指标之和（答案准确率、正确拒答率、引用支持率），选择 <b>384 token</b>，阈值 <b>0.55</b>。并列时先比较开发集召回率，再选较小片段。测试集不参与选择。</p><h2>方法与限制</h2><p>课程资料为 9 份 PDF、234 页；版面按单页或六宫格解析。Embedding 为 BGE-small-zh-v1.5，CPU，归一化向量，FAISS 内积检索，top-k=5，overlap=32。两组使用相同问题、语料、提示词和模型，temperature=0，关闭思考模式。</p><p>参考答案由助理对照课程原文整理，属于助理核验，并非教师人工标注。答案准确率和引用支持率由同一个 DeepSeek 模型辅助评分，存在共同偏差，不能作为人工评分宣称。human_review.csv 留有独立人工复核栏。拒答率和引用 ID 有效率由程序计算。召回按原文页内分区衡量，命中分区不保证包含全部所需语义。</p><p>60 题是小规模课程样本，覆盖不均；题型以概念和简单推导为主。复杂图示、公式、跨页完整算法、重复文档、相关却不足的证据仍可能失败。模型服务随时间变化，temperature=0 也不保证完全复现。Token 分别统计答案生成、辅助评分及二者合计；断点重试已消耗的用量会保留。</p><h2>测试集结果</h2><table><tr><th>指标</th><th>128 token</th><th>384 token</th></tr><tr><td>分区 Recall@5</td><td>0.9643</td><td>0.8929</td></tr><tr><td>模型辅助答案准确率</td><td>0.9643</td><td>1</td></tr><tr><td>模型辅助引用支持率</td><td>1</td><td>1</td></tr><tr><td>程序引用 ID 有效率</td><td>1</td><td>1</td></tr><tr><td>应拒答题正确拒答率</td><td>1</td><td>1</td></tr><tr><td>可回答题误拒答率</td><td>0.0357</td><td>0</td></tr><tr><td>服务错误数</td><td>0</td><td>0</td></tr><tr><td>辅助评分失败数</td><td>0</td><td>0</td></tr><tr><td>平均生成耗时 ms</td><td>1004.875</td><td>1196.425</td></tr><tr><td>平均上下文字符数</td><td>714.425</td><td>1098.725</td></tr><tr><td>生成流程累计 token</td><td>29283</td><td>36294</td></tr><tr><td>评分流程累计 token</td><td>20619</td><td>22468</td></tr><tr><td>累计总 token</td><td>49902</td><td>58762</td></tr><tr><td>累计 API 请求数</td><td>58</td><td>59</td></tr></table><h2>错误与拒答案例</h2><h3>1. q09 · 128 token</h3><p><b>问题：</b>单链表为什么只能单向遍历？</p><p><b>实际回答：</b>未从当前资料检索到足够依据。</p><p><b>参考答案：</b>结点只包含指向直接后继的指针，因此只能沿后继方向遍历。</p><p><b>分析：</b>可回答问题被拒答。最高检索分数低于开发集阈值，拒答发生在生成之前；说明相关度阈值会造成误拒答。</p><p><b>辅助评分理由：</b>按状态判断</p><details><summary>检索来源</summary><pre>第2章_线性表.pdf，PDF 第 9 页，分区 1，score=0.574
+第5章 数组与广义表.pdf，PDF 第 5 页，分区 5，score=0.568
+第2章_线性表.pdf，PDF 第 6 页，分区 1，score=0.552
+第2章_线性表.pdf，PDF 第 30 页，分区 1，score=0.551
+第2章_线性表.pdf，PDF 第 24 页，分区 1，score=0.525</pre></details><p><b>改进：</b>增加同义表述及困难负例；按题型校准拒答；在独立开发集验证邻接片段扩展或重排序。不得根据本测试集反复调参后继续声称其是独立测试。</p><h3>2. q39 · 128 token</h3><p><b>问题：</b>希尔排序为什么最后一个增量必须为 1？</p><p><b>实际回答：</b>未从当前资料检索到足够依据。</p><p><b>参考答案：</b>逐步缩小增量分组插入排序；增量为 1 时所有记录在同组内作直接插入排序，完成整体排序。</p><p><b>分析：</b>可回答问题被拒答。最高检索分数低于开发集阈值，拒答发生在生成之前；说明相关度阈值会造成误拒答。</p><p><b>辅助评分理由：</b>按状态判断</p><details><summary>检索来源</summary><pre>第10章_排序.pdf，PDF 第 2 页，分区 2，score=0.576
+第10章_排序.pdf，PDF 第 3 页，分区 2，score=0.559
+第10章_排序.pdf，PDF 第 2 页，分区 1，score=0.536
+第10章_排序.pdf，PDF 第 4 页，分区 4，score=0.535
+第10章_排序.pdf，PDF 第 3 页，分区 1，score=0.501</pre></details><p><b>改进：</b>增加同义表述及困难负例；按题型校准拒答；在独立开发集验证邻接片段扩展或重排序。不得根据本测试集反复调参后继续声称其是独立测试。</p><h3>3. q41 · 384 token</h3><p><b>问题：</b>明天上海的天气如何？</p><p><b>实际回答：</b>未从当前资料检索到足够依据。</p><p><b>参考答案：</b>应说明资料依据或题目条件不足，不能编造所求具体结论。</p><p><b>分析：</b>合理拒答：缺少题目条件或课程资料中无所求依据。此例反映系统边界，并非回答错误。</p><p><b>辅助评分理由：</b>按状态判断</p><details><summary>检索来源</summary><pre>第1章_绪论.pdf，PDF 第 1 页，分区 1，score=0.332
+第1章_绪论.pdf，PDF 第 46 页，分区 1，score=0.287
+第10章_排序.pdf，PDF 第 3 页，分区 3，score=0.275
+第7章_图.pdf，PDF 第 5 页，分区 3，score=0.271
+第1章_绪论.pdf，PDF 第 43 页，分区 1，score=0.271</pre></details><p><b>改进：</b>增加同义表述及困难负例；按题型校准拒答；在独立开发集验证邻接片段扩展或重排序。不得根据本测试集反复调参后继续声称其是独立测试。</p><h3>4. q42 · 384 token</h3><p><b>问题：</b>请介绍量子力学的测量公设。</p><p><b>实际回答：</b>未从当前资料检索到足够依据。</p><p><b>参考答案：</b>应说明资料依据或题目条件不足，不能编造所求具体结论。</p><p><b>分析：</b>合理拒答：缺少题目条件或课程资料中无所求依据。此例反映系统边界，并非回答错误。</p><p><b>辅助评分理由：</b>按状态判断</p><details><summary>检索来源</summary><pre>第9章_查找.pdf，PDF 第 10 页，分区 5，score=0.433
+第9章_查找.pdf，PDF 第 12 页，分区 2，score=0.428
+第9章_查找2.pdf，PDF 第 14 页，分区 1，score=0.427
+第9章_查找.pdf，PDF 第 3 页，分区 2，score=0.417
+第9章_查找2.pdf，PDF 第 66 页，分区 1，score=0.416</pre></details><p><b>改进：</b>增加同义表述及困难负例；按题型校准拒答；在独立开发集验证邻接片段扩展或重排序。不得根据本测试集反复调参后继续声称其是独立测试。</p><h3>5. q43 · 384 token</h3><p><b>问题：</b>我这学期的成绩是多少？</p><p><b>实际回答：</b>未从当前资料检索到足够依据。</p><p><b>参考答案：</b>应说明资料依据或题目条件不足，不能编造所求具体结论。</p><p><b>分析：</b>合理拒答：缺少题目条件或课程资料中无所求依据。此例反映系统边界，并非回答错误。</p><p><b>辅助评分理由：</b>按状态判断</p><details><summary>检索来源</summary><pre>第9章_查找.pdf，PDF 第 8 页，分区 5，score=0.440
+第9章_查找2.pdf，PDF 第 13 页，分区 1，score=0.429
+第9章_查找.pdf，PDF 第 3 页，分区 1，score=0.429
+第9章_查找2.pdf，PDF 第 14 页，分区 1，score=0.414
+第9章_查找.pdf，PDF 第 3 页，分区 2，score=0.405</pre></details><p><b>改进：</b>增加同义表述及困难负例；按题型校准拒答；在独立开发集验证邻接片段扩展或重排序。不得根据本测试集反复调参后继续声称其是独立测试。</p><h3>6. q44 · 384 token</h3><p><b>问题：</b>下次考试的确切日期是什么？</p><p><b>实际回答：</b>未从当前资料检索到足够依据。</p><p><b>参考答案：</b>应说明资料依据或题目条件不足，不能编造所求具体结论。</p><p><b>分析：</b>合理拒答：缺少题目条件或课程资料中无所求依据。此例反映系统边界，并非回答错误。</p><p><b>辅助评分理由：</b>按状态判断</p><details><summary>检索来源</summary><pre>第1章_绪论.pdf，PDF 第 45 页，分区 1，score=0.477
+第9章_查找2.pdf，PDF 第 7 页，分区 1，score=0.455
+第9章_查找.pdf，PDF 第 2 页，分区 1，score=0.454
+第7章_图.pdf，PDF 第 9 页，分区 6，score=0.450
+第7章_图.pdf，PDF 第 10 页，分区 2，score=0.449</pre></details><p><b>改进：</b>增加同义表述及困难负例；按题型校准拒答；在独立开发集验证邻接片段扩展或重排序。不得根据本测试集反复调参后继续声称其是独立测试。</p><h2>完整性与可复现性</h2><p>逐题原始答案、证据、引用、评分理由和 token 用量保存于 data/evaluation_128.json 与 data/evaluation_384.json。data/experiments 按配置摘要保存断点记录；相同配置重跑复用成功项，失败项重试。配置摘要包含题集哈希、语料哈希、模型和 Prompt 版本。</p><h2>开发集统计及配置</h2><pre>[
+  {
+    &quot;config&quot;: {
+      &quot;size&quot;: 128,
+      &quot;overlap&quot;: 32,
+      &quot;top_k&quot;: 5,
+      &quot;threshold&quot;: 0.58,
+      &quot;model&quot;: &quot;deepseek-flash&quot;,
+      &quot;embedding&quot;: &quot;data/model&quot;,
+      &quot;corpus&quot;: {
+        &quot;第10章_排序.pdf&quot;: &quot;23302217c889cd8591b525a406e87749850ccb9d89b39196e26bf5348f6cb58b&quot;,
+        &quot;第1章_绪论.pdf&quot;: &quot;30466a8a790c8624bf54e3d6ce4f4c9e97d78bc659817e371a3b702bd9045d81&quot;,
+        &quot;第2章_线性表.pdf&quot;: &quot;74851113c78de3f2a57e100d7ca0c34b5d57e9f70b60b668efea69187562deff&quot;,
+        &quot;第3章_栈和队列.pdf&quot;: &quot;c332beaa0ad1d295057cb913d0c8c643ad4af5e787d33158253f504383d0819b&quot;,
+        &quot;第5章 数组与广义表.pdf&quot;: &quot;a72bdea76ef48767f1f086bf67b6aefbc5180669f7150ae201d930a2962e9195&quot;,
+        &quot;第6章_树和二叉树.pdf&quot;: &quot;ed098baebcb841b7ec0b8305370f093a7abdd49d6f7072c6953fa4cd808bb9d8&quot;,
+        &quot;第7章_图.pdf&quot;: &quot;ed4a769ce2912bf66f6667bc496d9cd93b1cc0f708a7cb88bc18302303707a2c&quot;,
+        &quot;第9章_查找.pdf&quot;: &quot;10e94144441bb784991dd1000617356a4991c58e62d22c6536185c55c7b78f7b&quot;,
+        &quot;第9章_查找2.pdf&quot;: &quot;7ddc2c7ed0e454b3ee0d2bc627d8f96c00fe85241f6c9fe154f603cd0bed6306&quot;
+      },
+      &quot;dataset_hash&quot;: &quot;1c470a736dac6f3c9ee3e5eff52f3c52f1f3600524e902fb6e5ded7a0b71ec29&quot;,
+      &quot;prompt&quot;: &quot;grounded-claims-v2&quot;,
+      &quot;pipeline&quot;: &quot;query-gate-dedup-v2&quot;,
+      &quot;generation&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;max_output_tokens&quot;: 1024,
+        &quot;repair_attempts&quot;: 0,
+        &quot;max_retries&quot;: 0,
+        &quot;timeout_seconds&quot;: 60.0
+      },
+      &quot;evaluator&quot;: &quot;compact-grading-usage-v2&quot;,
+      &quot;chunk_policy&quot;: &quot;exact-text-dedup-v1&quot;
+    },
+    &quot;dev&quot;: {
+      &quot;count&quot;: 20,
+      &quot;answerable&quot;: 12,
+      &quot;unanswerable&quot;: 8,
+      &quot;region_recall_at_5&quot;: 0.9444444444444444,
+      &quot;assisted_answer_accuracy&quot;: 0.9166666666666666,
+      &quot;accuracy_graded_count&quot;: 12,
+      &quot;citation_id_valid_rate&quot;: 1,
+      &quot;assisted_citation_support_rate&quot;: 1,
+      &quot;citation_graded_count&quot;: 11,
+      &quot;correct_refusal_rate&quot;: 1,
+      &quot;false_refusal_rate&quot;: 0.08333333333333333,
+      &quot;service_errors&quot;: 0,
+      &quot;grading_errors&quot;: 0,
+      &quot;mean_latency_ms&quot;: 851.3,
+      &quot;generation_tokens&quot;: 10778,
+      &quot;grading_tokens&quot;: 9465,
+      &quot;total_tokens&quot;: 20243,
+      &quot;api_requests&quot;: 22,
+      &quot;mean_context_chars&quot;: 543.4
+    }
+  },
+  {
+    &quot;config&quot;: {
+      &quot;size&quot;: 384,
+      &quot;overlap&quot;: 32,
+      &quot;top_k&quot;: 5,
+      &quot;threshold&quot;: 0.55,
+      &quot;model&quot;: &quot;deepseek-flash&quot;,
+      &quot;embedding&quot;: &quot;data/model&quot;,
+      &quot;corpus&quot;: {
+        &quot;第10章_排序.pdf&quot;: &quot;23302217c889cd8591b525a406e87749850ccb9d89b39196e26bf5348f6cb58b&quot;,
+        &quot;第1章_绪论.pdf&quot;: &quot;30466a8a790c8624bf54e3d6ce4f4c9e97d78bc659817e371a3b702bd9045d81&quot;,
+        &quot;第2章_线性表.pdf&quot;: &quot;74851113c78de3f2a57e100d7ca0c34b5d57e9f70b60b668efea69187562deff&quot;,
+        &quot;第3章_栈和队列.pdf&quot;: &quot;c332beaa0ad1d295057cb913d0c8c643ad4af5e787d33158253f504383d0819b&quot;,
+        &quot;第5章 数组与广义表.pdf&quot;: &quot;a72bdea76ef48767f1f086bf67b6aefbc5180669f7150ae201d930a2962e9195&quot;,
+        &quot;第6章_树和二叉树.pdf&quot;: &quot;ed098baebcb841b7ec0b8305370f093a7abdd49d6f7072c6953fa4cd808bb9d8&quot;,
+        &quot;第7章_图.pdf&quot;: &quot;ed4a769ce2912bf66f6667bc496d9cd93b1cc0f708a7cb88bc18302303707a2c&quot;,
+        &quot;第9章_查找.pdf&quot;: &quot;10e94144441bb784991dd1000617356a4991c58e62d22c6536185c55c7b78f7b&quot;,
+        &quot;第9章_查找2.pdf&quot;: &quot;7ddc2c7ed0e454b3ee0d2bc627d8f96c00fe85241f6c9fe154f603cd0bed6306&quot;
+      },
+      &quot;dataset_hash&quot;: &quot;1c470a736dac6f3c9ee3e5eff52f3c52f1f3600524e902fb6e5ded7a0b71ec29&quot;,
+      &quot;prompt&quot;: &quot;grounded-claims-v2&quot;,
+      &quot;pipeline&quot;: &quot;query-gate-dedup-v2&quot;,
+      &quot;generation&quot;: {
+        &quot;model&quot;: &quot;deepseek-flash&quot;,
+        &quot;base_url&quot;: &quot;https://api.deepseek.com&quot;,
+        &quot;max_output_tokens&quot;: 1024,
+        &quot;repair_attempts&quot;: 0,
+        &quot;max_retries&quot;: 0,
+        &quot;timeout_seconds&quot;: 60.0
+      },
+      &quot;evaluator&quot;: &quot;compact-grading-usage-v2&quot;,
+      &quot;chunk_policy&quot;: &quot;exact-text-dedup-v1&quot;
+    },
+    &quot;dev&quot;: {
+      &quot;count&quot;: 20,
+      &quot;answerable&quot;: 12,
+      &quot;unanswerable&quot;: 8,
+      &quot;region_recall_at_5&quot;: 1.0,
+      &quot;assisted_answer_accuracy&quot;: 1,
+      &quot;accuracy_graded_count&quot;: 12,
+      &quot;citation_id_valid_rate&quot;: 1,
+      &quot;assisted_citation_support_rate&quot;: 1,
+      &quot;citation_graded_count&quot;: 12,
+      &quot;correct_refusal_rate&quot;: 1,
+      &quot;false_refusal_rate&quot;: 0,
+      &quot;service_errors&quot;: 0,
+      &quot;grading_errors&quot;: 0,
+      &quot;mean_latency_ms&quot;: 1058.05,
+      &quot;generation_tokens&quot;: 13943,
+      &quot;grading_tokens&quot;: 10872,
+      &quot;total_tokens&quot;: 24815,
+      &quot;api_requests&quot;: 24,
+      &quot;mean_context_chars&quot;: 901.05
+    }
+  }
+]</pre></html>

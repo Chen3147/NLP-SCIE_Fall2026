@@ -1,0 +1,114 @@
+{
+  "backend": "Python/matplotlib",
+  "matplotlib_version": "3.11.2",
+  "font": "Arial Unicode MS",
+  "new_paid_api_requests": 0,
+  "inputs": [
+    {
+      "path": "benchmarks/full/summary.json",
+      "sha256": "d44c78a26bfc3e262a6d0c455b9a986d0a11f6a202d35cff661c2d9ce1a5bf83"
+    },
+    {
+      "path": "benchmarks/full/results.jsonl",
+      "sha256": "f35f86daaaa60e832ca81255819467e6665309639f3a09b97cf8f5c8901c63d2"
+    },
+    {
+      "path": "benchmarks/baseline.json",
+      "sha256": "19f53490876d982ac8d6b1b257dcab9832244b7bae1a11002d9457b55ad90154"
+    },
+    {
+      "path": "benchmarks/after.json",
+      "sha256": "d84dbdf8b60721604d11f8f9c371844c44aede6a1c74eab93aef33be332df1aa"
+    },
+    {
+      "path": "benchmarks/vision/results.json",
+      "sha256": "2563469dbd7088bd7b92817be327456b873683923f762a50d6a21a01a09a3ee7"
+    },
+    {
+      "path": "benchmarks/vision/regression.json",
+      "sha256": "ee9fe3fbbe5d99c826db4a5d29e7e98409a52ba905ded4b7786235f1463e0707"
+    },
+    {
+      "path": "resource/第9章_查找.pdf",
+      "sha256": "10e94144441bb784991dd1000617356a4991c58e62d22c6536185c55c7b78f7b"
+    }
+  ],
+  "figure_scope": "historical text experiments + one visual diagnostic; planned v2 experiments not plotted as measured",
+  "intervals": "95% Wilson descriptive intervals over existing questions; no repeated-seed or grouped uncertainty claims",
+  "exports": [
+    "PNG 600dpi",
+    "SVG with editable annotations",
+    "PDF with embedded TrueType annotations"
+  ],
+  "style": {
+    "width_mm": 182.88,
+    "base_font_pt": 8,
+    "panel_letter_pt": 9,
+    "palette": {
+      "128": "#0072B2",
+      "384": "#D55E00",
+      "signal": "#D55E00",
+      "light": "#FBEDE5",
+      "ink": "#202020",
+      "muted": "#555555",
+      "grade": "#BBC8D8",
+      "generation": "#405779",
+      "line": "#576C83"
+    },
+    "titles_and_legends": "external FIGURE_CAPTIONS.md",
+    "image_content": "original document crop, not editable text"
+  },
+  "figure_notes": {
+    "fig01_pipeline": {
+      "title": "图1｜课程讲义中的证据如何到达答案",
+      "subtitle": "系统结构图；不表示新增实验成绩",
+      "notes": "原图与文字共享证据 ID；图片读取补充文字抽取遗漏的布局信息。\n视觉案例与历史文字评测分开报告，不把单例推广为整体图像识别准确率。"
+    },
+    "fig02_text_results": {
+      "title": "图2｜两种切分长度的历史测试结果",
+      "subtitle": "同一批 40 题；图像读取加入前的文字问答流程",
+      "notes": "误差线：逐题二项模型的 95% Wilson 描述区间；共享题集，非独立重复运行。\n可回答题 n=28，应拒答题 n=12；答案分数来自同模型辅助评分，最终记录包含一次失败项补跑。"
+    },
+    "fig03_cost_latency": {
+      "title": "图3｜把用户生成成本与实验评分成本分开",
+      "subtitle": "消耗来自原始 API usage；延迟只覆盖历史记录的最终一次生成流程",
+      "notes": "Token 含已知失败与重试消耗；开发集、测试集及评分相加共 153,722 token。\n延迟排除生成前直接拒答题，各配置准入题集合不同，未作配对速度优劣比较。\n此处不是端到端延迟；历史记录未累计前次失败耗时，不能据此比较冷启动。"
+    },
+    "fig04_evidence_gate": {
+      "title": "图4｜检索到了证据，还需要把证据保留下来",
+      "subtitle": "历史开发集上的机制检查；阈值曲线只使用开发标签",
+      "notes": "a：384-token 历史机制对照，可回答开发题 n=12；整题门控保留 top-k 中较低分的定义片段。\nb：每组开发题 n=20；曲线衡量是否准入生成，不代表模型已经正确回答；测试标签未用于选阈值。"
+    },
+    "fig05_visual_case": {
+      "title": "图5｜竖式答案在图里，纯文字证据里没有",
+      "subtitle": "单个已定位案例 n=1；相同问题、相同检索候选，不是总体 OCR 准确率",
+      "notes": "来源：第9章_查找，PDF 第10页、分区5。仅裁剪分区纵向 42.5%–65%，未修改图像内容。\n参考值由助理直接对照原图核验；两种输入的系统说明也有版本差异，严格视觉消融应统一提示词后另测。"
+    }
+  },
+  "visual_crop": {
+    "region": {
+      "file": "第9章_查找.pdf",
+      "chapter": "第9章_查找",
+      "page": 10,
+      "region": 5,
+      "bbox": [
+        0.0,
+        513.2799886067709,
+        261.6600036621094,
+        769.9199829101562
+      ]
+    },
+    "vertical_fraction": [
+      0.425,
+      0.65
+    ],
+    "adjustments": "none"
+  },
+  "figures": [
+    "fig01_pipeline.png",
+    "fig02_text_results.png",
+    "fig03_cost_latency.png",
+    "fig04_evidence_gate.png",
+    "fig05_visual_case.png"
+  ]
+}

@@ -1,0 +1,3 @@
+﻿chunk_size,n_requests_with_latency,p50_final_generation_s,p95_final_generation_s
+128,30,1.346,1.8739499999999998
+384,31,1.513,2.1235
