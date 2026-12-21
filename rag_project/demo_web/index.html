@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>光电材料 · 课程助教</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/math/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 3 2 4v15c4-1 7 0 10 1.5 3-1.5 6-2.5 10-1.5V4c-3-1-7 0-10 2v14"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M20 10A8.2 8.2 0 0 0 6 6l-2 2m0-5v5h5M4 14a8.2 8.2 0 0 0 14 4l2-2m0 5v-5h-5"/></symbol>
+    <symbol id="clear" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="historyIcon" viewBox="0 0 24 24"><path d="M3.5 9A9 9 0 1 1 4 16M3 3v6h6M12 7v5l3.5 2.5"/></symbol>
+  </svg>
+  <header class="top">
+    <nav class="wrap">
+      <a class="brand" href="./"><img src="assets/mark.svg" alt="">课程助教</a>
+      <span id="serviceBadge" role="status">正在连接</span>
+      <button id="historyBtn"><svg><use href="#historyIcon"/></svg>提问记录</button>
+      <button id="settingsBtn"><svg><use href="#sliders"/></svg>模型设置</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <div class="eyebrow">OPTOELECTRONIC MATERIALS</div>
+        <h1>光电材料答疑</h1>
+        <p>从课堂讲义出发，理解概念、推导公式、追溯原页。</p>
+      </div>
+      <img class="prism" src="assets/prism.svg" alt="">
+    </section>
+    <form id="questionForm">
+      <div class="editor">
+        <textarea id="questionInput" aria-label="课程问题" rows="3" placeholder="想了解什么？输入概念、习题或多个分问…"></textarea>
+        <button type="button" id="btnClear" title="清空问题" aria-label="清空问题" hidden><svg><use href="#clear"/></svg></button>
+      </div>
+      <div class="actions">
+        <span id="library"><svg><use href="#book"/></svg><span id="sourceLabel">课程讲义</span></span>
+        <button type="button" id="btnSearchOnly"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.3 15.3 5.4 5.4"/></svg>仅查讲义</button>
+        <button type="submit" id="btnAskAI">生成解答<svg><use href="#arrow"/></svg></button>
+      </div>
+    </form>
+    <div class="note"><span>查讲义可离线使用。生成解答会将问题和相关片段发送至 DeepSeek。</span><span class="keys"><kbd>⌘</kbd> <kbd>↵</kbd> 生成解答</span></div>
+    <section id="suggestions">
+      <div class="section-title"><h2>试试这些问题</h2><button id="shuffle"><svg><use href="#swap"/></svg>换一组</button></div>
+      <div class="sample-grid">
+        <button class="sample-btn">
+          <span class="topic"><svg viewBox="0 0 28 28"><ellipse cx="14" cy="14" rx="13" ry="5" transform="rotate(-35 14 14)"/><ellipse cx="14" cy="14" rx="13" ry="5" transform="rotate(35 14 14)"/><circle cx="14" cy="14" r="1.6" fill="currentColor"/></svg>跨章理解<svg><use href="#arrow"/></svg></span>
+          <span class="ask-text">空间电荷区为什么会让 PN 结在光照下产生电压？</span>
+        </button>
+        <button class="sample-btn">
+          <span class="topic"><svg viewBox="0 0 28 28"><path d="M4 4v20h20M3 18c2 0 2-10 5-10s3 12 6 12 3-14 6-14q2 0 4 6"/><path d="M9 14h15" stroke-dasharray="2 3"/></svg>公式计算<svg><use href="#arrow"/></svg></span>
+          <span class="ask-text">硅的禁带宽度为 1.2 eV，求本征吸收长波限。</span>
+        </button>
+        <button class="sample-btn">
+          <span class="topic"><svg viewBox="0 0 28 28"><path d="m14 2 12 6.5L14 15 2 8.5zM2 14l12 6.5L26 14M2 19.5 14 26l12-6.5"/></svg>机理分析<svg><use href="#arrow"/></svg></span>
+          <span class="ask-text">陷阱效应怎样改变光电导弛豫？</span>
+        </button>
+      </div>
+    </section>
+    <div id="statusBanner" class="hidden" role="status"></div>
+    <section id="subQuestionsSection" class="hidden"><h2>问题拆解</h2><div id="subQuestionsList"></div></section>
+    <section id="answerSection" class="hidden"><h2>课程解答</h2><div id="answerPanel"></div></section>
+    <details id="process" class="hidden"><summary id="processTitle"></summary><div id="processBody"></div></details>
+    <section id="evidenceSection" class="hidden"><h2 id="evidenceHeading">讲义证据</h2><div id="evidenceList"></div></section>
+    <section id="textbookSection" class="hidden"><h2>延伸阅读 <small>《半导体物理学》</small></h2><ul id="textbookList"></ul></section>
+  </main>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <div class="section-title"><h2 id="settingsTitle">模型设置</h2><button aria-label="关闭" class="close"><svg><use href="#clear"/></svg></button></div>
+    <label for="apiKey">DeepSeek API Key</label>
+    <input type="password" id="apiKey" placeholder="留空使用本机配置" autocomplete="off">
+    <p>默认读取环境变量或 macOS 钥匙串。临时密钥仅在当前页面有效，刷新后清除。</p>
+    <button class="solid close">完成</button>
+  </dialog>
+  <dialog id="history" aria-labelledby="historyTitle">
+    <div class="section-title"><h2 id="historyTitle">提问记录</h2><button aria-label="关闭" class="close"><svg><use href="#clear"/></svg></button></div>
+    <p>仅保留本页最近 10 次提问，点击可重新填入。刷新后自动清除。</p>
+    <div id="records"></div>
+  </dialog>
+  <script src="assets/math/katex.min.js"></script>
+  <script src="assets/math/auto-render.min.js"></script>
+  <script src="assets/app.js?v=2"></script>
+</body>
+</html>
