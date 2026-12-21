@@ -1,0 +1,7 @@
+faiss-cpu==1.16.0
+numpy==2.5.5
+openai==3.62.2
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+starlette==1.10.0
+uvicorn==0.55.0

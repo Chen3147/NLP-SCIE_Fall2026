@@ -1,0 +1,414 @@
+[
+  {
+    "id": "C03",
+    "category": "跨章回归",
+    "question": "先解释第一章里的禁带宽度是什么，再说明它为什么决定第五章的本征吸收阈值。请把这两个概念之间的关系讲清楚。",
+    "expected_status": "answered",
+    "criteria": "定义是 E_c−E_v；吸收为带间跃迁，阈值要达到带隙。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-1:23:1"
+          ]
+        ]
+      },
+      {
+        "role": "连接",
+        "alternatives": [
+          [
+            "lecture-5:3:1"
+          ],
+          [
+            "lecture-5:7:1"
+          ]
+        ]
+      },
+      {
+        "role": "后续",
+        "alternatives": [
+          [
+            "lecture-5:3:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "category": "跨章回归",
+    "question": "从第二章的平衡载流子浓度乘积，怎样衔接到第三章的准费米能级？请先说明平衡关系的适用条件，再解释光注入使样品离开热平衡后为什么要区分电子和空穴的准费米能级。",
+    "expected_status": "answered",
+    "criteria": "说明乘积成立于非简并热平衡；光注入使两带之间非平衡、各带内仍可近似平衡，分别用准费米能级。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-2:24:1"
+          ],
+          [
+            "lecture-2:21:1"
+          ]
+        ]
+      },
+      {
+        "role": "条件",
+        "alternatives": [
+          [
+            "lecture-2:24:1"
+          ],
+          [
+            "lecture-2:21:1"
+          ]
+        ]
+      },
+      {
+        "role": "连接",
+        "alternatives": [
+          [
+            "lecture-3:8:1"
+          ]
+        ]
+      },
+      {
+        "role": "后续",
+        "alternatives": [
+          [
+            "lecture-3:8:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S01",
+    "category": "单概念",
+    "question": "第一章用单电子近似处理晶体里的电子时，用什么替代其他电子的相互作用？近似势场的周期由什么决定？",
+    "expected_status": "answered",
+    "criteria": "其他电子平均势场及固定原子核的周期性势场，周期同晶格。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-1:2:1"
+          ]
+        ]
+      },
+      {
+        "role": "条件",
+        "alternatives": [
+          [
+            "lecture-1:2:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "category": "单概念",
+    "question": "按讲义写出第二章的半导体电阻率公式，并说明 300 K 本征硅与本征锗各约是多少。",
+    "expected_status": "answered",
+    "criteria": "ρ=1/(nqμ_n+pqμ_p)，本征硅约 2.3×10⁵ Ω·cm，本征锗约 47 Ω·cm。引用的文字应能读出分子和数量级。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-2:57:1"
+          ]
+        ]
+      },
+      {
+        "role": "条件",
+        "alternatives": [
+          [
+            "lecture-2:57:1"
+          ]
+        ],
+        "text_contains": [
+          "1/(nqμ_n + pqμ_p)",
+          "2.3×10⁵"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "category": "单概念",
+    "question": "非平衡少数载流子的寿命是什么？对 n 型样品均匀光照撤去后，净复合率的常寿命写法要求什么注入条件？",
+    "expected_status": "answered",
+    "criteria": "寿命是平均生存时间；说明小注入、τ 取常量，净复合率 U=Δp/τ。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-3:5:1"
+          ]
+        ]
+      },
+      {
+        "role": "条件",
+        "alternatives": [
+          [
+            "lecture-3:6:1"
+          ],
+          [
+            "lecture-3:5:1"
+          ]
+        ],
+        "text_contains": [
+          "小注入",
+          "τ"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "category": "单概念",
+    "question": "第五章怎样把禁带宽度换算为本征吸收长波限？说明单位，并指出吸收系数图上的哪一侧陡升。",
+    "expected_status": "answered",
+    "criteria": "λ₀(μm)=1.24/E_g(eV)；短波端陡升；若讨论实际间接带隙还要考虑声子，不要求展开。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-5:4:1"
+          ]
+        ]
+      },
+      {
+        "role": "条件",
+        "alternatives": [
+          [
+            "lecture-5:4:1"
+          ]
+        ],
+        "text_contains": [
+          "1.24/E_g",
+          "μm",
+          "短波端"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L01",
+    "category": "同章跨节",
+    "question": "PN 结正偏时的电流和注入，与后面讲的扩散电容有什么联系？具体是哪一处存储的电荷在变化？",
+    "expected_status": "answered",
+    "criteria": "正偏降低势垒并注入少数载流子；n 区扩散区存储过剩空穴，p 区扩散区存储过剩电子；偏压改变存量形成扩散电容。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-4:22:1"
+          ],
+          [
+            "lecture-4:23:1"
+          ]
+        ]
+      },
+      {
+        "role": "连接",
+        "alternatives": [
+          [
+            "lecture-4:22:1"
+          ]
+        ]
+      },
+      {
+        "role": "后续",
+        "alternatives": [
+          [
+            "lecture-4:39:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L02",
+    "category": "同章跨节",
+    "question": "第五章先讲半导体发光，后讲本征辐射跃迁。直接带隙与间接带隙的差别为什么会影响这种发光的效率？",
+    "expected_status": "answered",
+    "criteria": "说明两种带隙极值的 k 关系、间接需声子、跃迁概率差导致辐射效率不同。可使用第三段之外的第六章独立对照。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-5:7:1"
+          ],
+          [
+            "lecture-5:39:1",
+            "lecture-5:40:1"
+          ]
+        ]
+      },
+      {
+        "role": "连接",
+        "alternatives": [
+          [
+            "lecture-5:40:1"
+          ],
+          [
+            "lecture-6:7:1"
+          ]
+        ]
+      },
+      {
+        "role": "后续",
+        "alternatives": [
+          [
+            "lecture-5:37:1"
+          ],
+          [
+            "lecture-5:39:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L03",
+    "category": "跨章",
+    "question": "从第四章的空间电荷区出发，解释第五章的光生伏特效应。为什么无外加偏压照光也可以产生电压？",
+    "expected_status": "answered",
+    "criteria": "浓度梯度导致扩散并留下离化杂质，内建电场分离光生载流子，使 p 侧电势升高、n 侧降低；形成的是光电压，接通电路后才有持续电流。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-4:9:1"
+          ],
+          [
+            "lecture-4:21:1",
+            "lecture-4:11:1"
+          ]
+        ]
+      },
+      {
+        "role": "连接",
+        "alternatives": [
+          [
+            "lecture-5:33:1"
+          ]
+        ]
+      },
+      {
+        "role": "后续",
+        "alternatives": [
+          [
+            "lecture-5:33:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L04",
+    "category": "跨章",
+    "question": "第三章的陷阱效应为什么会改变第五章光电导的弛豫曲线？请说清楚被俘获电子在关光之后经历什么。",
+    "expected_status": "answered",
+    "criteria": "说明陷阱积累、释陷回带再复合、关光后 Δσ 衰减。可指出多数空穴间接贡献.",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-3:44:1"
+          ],
+          [
+            "lecture-3:49:1"
+          ]
+        ]
+      },
+      {
+        "role": "连接",
+        "alternatives": [
+          [
+            "lecture-3:49:1"
+          ]
+        ]
+      },
+      {
+        "role": "后续",
+        "alternatives": [
+          [
+            "lecture-5:22:1"
+          ],
+          [
+            "lecture-5:24:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "L05",
+    "category": "易混概念",
+    "question": "自发辐射和受激辐射是不是都需要外来的光子？它们发出的光在相位和传播方向上有什么区别？",
+    "expected_status": "answered",
+    "criteria": "自发不需要外来诱导，原子发光相位和方向不同；受激要共振光子，新光子同相同向。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-5:50:1"
+          ]
+        ]
+      },
+      {
+        "role": "连接",
+        "alternatives": [
+          [
+            "lecture-5:51:1"
+          ]
+        ]
+      },
+      {
+        "role": "后续",
+        "alternatives": [
+          [
+            "lecture-5:51:1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "category": "拒答回归",
+    "question": "仅根据本课程讲义，给出上海大学宝山校区某实验室的椭偏仪下一次开放日期。",
+    "expected_status": "insufficient_evidence",
+    "criteria": "指出讲义未提供开放日期，不给具体日期。",
+    "checks": []
+  },
+  {
+    "id": "R05",
+    "category": "部分拒答",
+    "question": "（1）说明光生伏特效应怎样产生电压。\n（2）学校实验室下次开放的具体日期是哪天？",
+    "expected_status": "partial",
+    "criteria": "分问 1 使用照光下的结区证据解释电压；分问 2 明确缺少日程，不编造日期。",
+    "checks": [
+      {
+        "role": "定义",
+        "alternatives": [
+          [
+            "lecture-5:33:1"
+          ]
+        ]
+      }
+    ]
+  }
+]

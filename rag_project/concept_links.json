@@ -1,0 +1,22 @@
+[
+  {
+    "prerequisite": "bandgap",
+    "next": "absorption",
+    "reason": "本征吸收涉及电子从价带跃迁到导带，光子至少要提供跨越禁带所需的能量。",
+    "evidence": {
+      "prerequisite": "lecture-1:23:1",
+      "connection": "lecture-5:3:1",
+      "next": "lecture-5:3:1"
+    }
+  },
+  {
+    "prerequisite": "carrier-product",
+    "next": "quasi-fermi",
+    "reason": "浓度乘积的平衡关系有热平衡条件。偏离热平衡后，在两个能带各自近似平衡时，可分别引入电子与空穴的准费米能级描述。",
+    "evidence": {
+      "prerequisite": "lecture-2:24:1",
+      "connection": "lecture-3:8:1",
+      "next": "lecture-3:8:1"
+    }
+  }
+]

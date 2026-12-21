@@ -1,0 +1,456 @@
+{
+  "page_numbering": "PDF 第 1 页起；lecture-N:页码:片段序号",
+  "photos": [
+    {
+      "photo": 732,
+      "lecture": "lecture-1:2:1",
+      "concepts": [
+        "single-electron-approximation"
+      ],
+      "status": "matched",
+      "note": "原标题序号与照片不同，正文逐段一致。"
+    },
+    {
+      "photo": 733,
+      "lecture": "lecture-1:3:1",
+      "concepts": [
+        "cubic-cells"
+      ],
+      "status": "matched",
+      "note": "主要内容是简单、体心、面心立方晶胞的对照图。"
+    },
+    {
+      "photo": 734,
+      "lecture": "lecture-1:4:1",
+      "concepts": [
+        "diamond-structure",
+        "covalent-bond"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 735,
+      "lecture": "lecture-1:22:1",
+      "concepts": [
+        "band-filling",
+        "bandgap"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 736,
+      "lecture": "lecture-1:23:1",
+      "concepts": [
+        "bandgap",
+        "intrinsic-excitation"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 737,
+      "lecture": "lecture-2:8:1",
+      "concepts": [
+        "fermi"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 738,
+      "lecture": "lecture-2:10:1",
+      "concepts": [
+        "fermi"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-2:8:1",
+        "lecture-2:9:1"
+      ],
+      "note": "两边原页都有第二条的不等式负号问题，按第 8 页公式校订。"
+    },
+    {
+      "photo": 739,
+      "lecture": "lecture-2:11:1",
+      "concepts": [
+        "boltzmann",
+        "fermi"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-2:12:1"
+      ]
+    },
+    {
+      "photo": 740,
+      "lecture": "lecture-2:24:1",
+      "concepts": [
+        "intrinsic",
+        "carrier-product"
+      ],
+      "status": "duplicate",
+      "duplicate_of": 741,
+      "note": "远景，公式以同页近景 741 和原 PDF 为准。"
+    },
+    {
+      "photo": 741,
+      "lecture": "lecture-2:24:1",
+      "concepts": [
+        "intrinsic",
+        "carrier-product"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 742,
+      "lecture": "lecture-2:29:1",
+      "concepts": [
+        "doped-fermi-level",
+        "fermi"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 743,
+      "lecture": "lecture-2:35:1",
+      "concepts": [
+        "scattering"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 744,
+      "lecture": "lecture-2:48:1",
+      "concepts": [
+        "mean-free-time"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 745,
+      "lecture": "lecture-2:52:2",
+      "concepts": [
+        "combined-scattering",
+        "mobility"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-2:52:3"
+      ],
+      "note": "主片段从第 52 页第 2 段开始。"
+    },
+    {
+      "photo": 746,
+      "lecture": "lecture-2:56:1",
+      "concepts": [
+        "mobility",
+        "compensation",
+        "mobility-dependence"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-2:55:1"
+      ],
+      "note": "300 K 表格和补偿材料说明。"
+    },
+    {
+      "photo": 747,
+      "lecture": "lecture-3:2:1",
+      "concepts": [
+        "excess-carriers"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-3:3:1"
+      ]
+    },
+    {
+      "photo": 748,
+      "lecture": "lecture-3:4:1",
+      "concepts": [
+        "excess-carriers",
+        "nonequilibrium-recombination",
+        "photoconductivity"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 749,
+      "lecture": "lecture-3:31:1",
+      "concepts": [
+        "indirect-recombination",
+        "capture-cross-section"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-3:18:1"
+      ]
+    },
+    {
+      "photo": 750,
+      "lecture": "lecture-3:44:1",
+      "concepts": [
+        "trap-effect"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 751,
+      "lecture": "lecture-3:49:1",
+      "concepts": [
+        "trap-effect",
+        "photoconductivity"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 752,
+      "lecture": "lecture-3:63:2",
+      "concepts": [
+        "einstein",
+        "mobility"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-3:62:1",
+        "lecture-3:63:3"
+      ],
+      "note": "电子分母的 μ_n 由第 62 页推导交叉核对。"
+    },
+    {
+      "photo": 753,
+      "lecture": "lecture-4:9:1",
+      "concepts": [
+        "pn",
+        "depletion-region",
+        "builtin"
+      ],
+      "status": "matched",
+      "note": "显示固定离子、漂移与扩散相抵。"
+    },
+    {
+      "photo": 754,
+      "lecture": "lecture-4:10:1",
+      "concepts": [
+        "pn",
+        "fermi"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-4:13:1"
+      ],
+      "note": "两张能带图对照接触前与平衡后。"
+    },
+    {
+      "photo": 755,
+      "lecture": "lecture-4:15:1",
+      "concepts": [
+        "builtin"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-4:15:2"
+      ],
+      "note": "接触势差和非简并浓度推导。"
+    },
+    {
+      "photo": 756,
+      "lecture": "lecture-4:23:1",
+      "concepts": [
+        "pn-iv"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 757,
+      "lecture": "lecture-4:39:1",
+      "concepts": [
+        "junction-capacitance",
+        "diffusion-capacitance"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 758,
+      "lecture": "lecture-4:66:1",
+      "concepts": [
+        "pn-breakdown"
+      ],
+      "status": "matched",
+      "note": "隧道与热电击穿为列名，详细机制在第 69 页。"
+    },
+    {
+      "photo": 759,
+      "lecture": "lecture-4:68:1",
+      "concepts": [
+        "avalanche",
+        "pn-breakdown"
+      ],
+      "status": "matched",
+      "note": "场强与势垒宽度条件。"
+    },
+    {
+      "photo": 760,
+      "lecture": "lecture-4:67:1",
+      "concepts": [
+        "avalanche"
+      ],
+      "status": "matched",
+      "note": "碰撞电离与逐代倍增。"
+    },
+    {
+      "photo": 761,
+      "lecture": "lecture-5:3:1",
+      "concepts": [
+        "absorption",
+        "bandgap"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 762,
+      "lecture": "lecture-5:4:1",
+      "concepts": [
+        "absorption"
+      ],
+      "status": "matched",
+      "note": "三种材料的谱图与长波限计算。"
+    },
+    {
+      "photo": 763,
+      "lecture": "lecture-5:7:1",
+      "concepts": [
+        "direct-indirect-transition",
+        "absorption"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-5:8:1"
+      ],
+      "note": "现场正文重点是直接跃迁；间接对应页用于对照。"
+    },
+    {
+      "photo": 764,
+      "lecture": "lecture-5:12:1",
+      "concepts": [
+        "exciton-absorption"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 765,
+      "lecture": "lecture-5:13:1",
+      "concepts": [
+        "exciton-absorption"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-5:13:2"
+      ],
+      "note": "激子类氢式、折合质量和解离或复合。"
+    },
+    {
+      "photo": 766,
+      "lecture": "lecture-5:15:1",
+      "concepts": [
+        "free-carrier-absorption"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 767,
+      "lecture": "lecture-5:16:1",
+      "concepts": [
+        "impurity-absorption"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 768,
+      "lecture": "lecture-5:18:1",
+      "concepts": [
+        "photoconductivity"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 769,
+      "lecture": "lecture-5:22:1",
+      "concepts": [
+        "photoconductivity-relaxation"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-5:21:1"
+      ],
+      "note": "曲线与上下文用于校对开光和关光。"
+    },
+    {
+      "photo": 770,
+      "lecture": "lecture-5:31:1",
+      "concepts": [
+        "impurity-photoconductivity"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 771,
+      "lecture": "lecture-5:33:1",
+      "concepts": [
+        "photovoltaic"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 772,
+      "lecture": "lecture-5:37:1",
+      "concepts": [
+        "luminescence",
+        "electroluminescence"
+      ],
+      "status": "matched",
+      "note": "光致与阴极发光仅列举名称。"
+    },
+    {
+      "photo": 773,
+      "lecture": "lecture-5:39:1",
+      "concepts": [
+        "radiative-recombination",
+        "direct-indirect-transition"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-5:40:1"
+      ]
+    },
+    {
+      "photo": 774,
+      "lecture": "lecture-5:46:1",
+      "concepts": [
+        "injection-emission",
+        "electroluminescence",
+        "radiative-recombination"
+      ],
+      "status": "matched"
+    },
+    {
+      "photo": 775,
+      "lecture": "lecture-5:50:1",
+      "concepts": [
+        "two-level-absorption",
+        "spontaneous-emission",
+        "stimulated-emission"
+      ],
+      "status": "matched",
+      "supporting_lecture": [
+        "lecture-5:49:1",
+        "lecture-5:51:1"
+      ],
+      "note": "正文为自发辐射，图同时示三种过程；两级吸收及受激辐射正文分别见第 49、51 页。"
+    }
+  ],
+  "pending": [
+    {
+      "lecture": "lecture-5:13:1",
+      "item": "原页在标量类氢式前写「各向异性」；当前只索引可由图中公式核对的标量模型，完整各向异性解需任课教师确认。"
+    }
+  ]
+}
