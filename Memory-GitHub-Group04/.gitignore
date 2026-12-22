@@ -1,0 +1,15 @@
+.env
+.venv/
+.tmp/
+.tools/
+__pycache__/
+.pytest_cache/
+data/*.db*
+*.log
+
+.desktop/
+models/
+
+发布包/
+*.zip
+*.gguf
