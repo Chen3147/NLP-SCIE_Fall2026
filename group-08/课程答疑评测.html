@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据结构 · 课程答疑评测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#192641;font:16px/1.65 "Microsoft YaHei",sans-serif}button,input,textarea{font:inherit}button{background:white;border:1px solid #d9dfeb;padding:7px 14px;border-radius:8px;color:#35425b;cursor:pointer;font-size:14px}button:hover{border-color:#6076d6;color:#334cc1}button:disabled{opacity:.46;cursor:default}
+header,nav,.row,.actions,.tabs,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row,.foot{justify-content:space-between}
+header{background:white;border-bottom:1px solid #e0e4ee;padding:16px max(4%,calc((100% - 1440px)/2))}strong{font-size:19px}strong i{display:inline-block;background:#314fc6;color:white;font-style:normal;text-align:center;width:35px;line-height:35px;border-radius:11px;margin-right:10px}
+main{width:92%;max-width:1440px;margin:22px auto 50px}small,.muted{color:#5d6a82;font-size:14px}.primary,button.active{background:#304ec3;color:white;border-color:#304ec3}.tabs{gap:24px}.tabs button{background:transparent;border:0;padding:10px 2px;font-size:16px;border-radius:0}.tabs .active{border-bottom:3px solid #304ec3;color:#304ec3;font-weight:bold}
+nav{gap:8px;flex-wrap:nowrap;overflow:auto;padding:14px 0 4px}nav button{flex:1;min-width:42px;font-weight:600;padding:7px 0}nav .done{background:#def3ed;color:#00654f;border-color:#98d5c6}nav .part{border-bottom:3px solid #8299ec}nav .active{background:#304ec3;color:white}
+h1{font-size:clamp(22px,2vw,29px);margin:20px 0 12px;line-height:1.4}h2{font-size:18px;margin:0}p{margin:8px 0}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:17px 0}.card,.box,dialog{background:white;border-radius:16px;border:1px solid #dfe5ef;box-shadow:0 3px 9px #20335405}
+.card{display:flex;flex-direction:column;overflow:hidden;--accent:#3255bf;--pale:#eef3ff}.card:nth-child(2){--accent:#087565;--pale:#e5f6f2}.card:nth-child(3){--accent:#7945b9;--pale:#f3edff}
+.title{display:flex;align-items:center;gap:12px;padding:17px 20px;background:var(--pale);color:var(--accent)}.letter{background:var(--accent);color:white;width:31px;line-height:31px;text-align:center;border-radius:9px;font-weight:bold}
+.answer{padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;flex:1}.refs{display:flex;gap:7px;flex-wrap:wrap;padding:0 18px 17px}.refs button{background:var(--pale);color:var(--accent);border:0}.grades{border-top:1px solid #e6eaf2;padding:13px 19px}.grades .row{padding:5px 0;gap:4px;font-size:15px}.grades button{padding:4px 15px}.grades button[aria-pressed=true]{background:#067763;border-color:#067763;color:white}.grades .no[aria-pressed=true]{background:#b33f37;border-color:#b33f37}.foot{margin-top:16px}
+.box{padding:22px;overflow:auto;margin:18px 0}table{width:100%;border-collapse:collapse;min-width:610px;text-align:left}td,th{padding:16px 12px;border-bottom:1px solid #e6ebf4}td b{font-size:21px;color:#2844a5;display:block}th{font-size:14px;background:#f6f8fc}progress{accent-color:#354fc3;height:8px;width:112px}
+dialog{width:min(760px,94vw);padding:0;max-height:86vh;color:inherit}dialog::backdrop{background:#14213870}.modalhead{position:sticky;top:0;background:white;padding:16px 20px;border-bottom:1px solid #ddd}.inner{padding:14px 20px 24px}details{border-bottom:1px solid #e3e8f1}summary{cursor:pointer;padding:12px 0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f7fc;padding:14px}textarea{width:100%;height:260px;display:block;margin:14px 0}summary b{color:#6742ab;font-size:14px}#save{font-size:13px}
+@media(max-width:950px){.cards{grid-template-columns:1fr}.answer{flex:auto}main{width:94%}.actions{gap:6px}header{padding:12px 3%}.title{padding:13px 16px}h1{font-size:21px}}
+.card:nth-child(4){--accent:#994515;--pale:#fff0df}
+@media(max-width:1800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+</style>
+<header><strong><i>评</i>数据结构 · 答疑评测</strong><div class="actions"><span id="save" class="muted"></span><button onclick="edit()">准备题目</button><button onclick="file.click()">导入数据</button><input hidden type="file" id="file" accept=".json"><button class="primary" onclick="backup()">导出评分</button></div></header>
+<main><div class="row"><div class="tabs"><button id="review" onclick="show(false)">逐题评判</button><button id="report" onclick="show(true)">指标汇总</button></div><div class="actions"><small id="progressLabel"></small><progress id="progress" max="180" value="0"></progress></div></div><div id="view"></div></main>
+<dialog id="modal"><div class="row modalhead"><h2 id="heading"></h2><button onclick="modal.close()">关闭</button></div><div id="inside" class="inner"></div></dialog>
+<script>
+const initial=[];
+const names=['直接检索 3 段','直接检索 20 段','20 段重排取 3 段','20 段重排取 7 段'];
+const labels=['回答正确','出处准确','检索到相关段落'];
+const metrics=['答案准确率','出处准确性','检索召回率'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const groups=['A','B','C','D'];
+let data=initial, grades={}, current=0, stats=false;
+function valid(d){
+ if(!Array.isArray(d)||d.length!==15)return false;
+ const count=d[0]?.answers?.length;
+ if(![3,4].includes(count))return false;
+ return d.every(item=>{
+  if(typeof item.q!=='string'||!item.q.trim()||!Array.isArray(item.answers)||item.answers.length!==count||
+     !item.answers.every(a=>typeof a==='string'&&a.trim())||!Array.isArray(item.refs)||item.refs.length!==count)return false;
+  return item.refs.every((rs,g)=>Array.isArray(rs)&&rs.length===[3,20,3,7][g]&&rs.every((r,i)=>{
+   if(typeof r.text!=='string'||typeof r.name!=='string'||!Number.isInteger(r.page)||r.page<1)return false;
+   if(g<2)return true;
+   const b=item.refs[1][r.rank-1];
+   return Number.isInteger(r.rank)&&b&&r.name===b.name&&r.page===b.page&&r.text===b.text&&
+    (g!==3||i>=3||item.refs[2][i].rank===r.rank)
+  }))
+ })
+}
+function mergeScores(d){
+ const kept={};
+ d.forEach((item,i)=>{
+  const old=data.findIndex(row=>row.q===item.q);
+  if(old<0)return;
+  item.answers.forEach((answer,g)=>{
+   const prior=data[old];
+   if(prior.answers[g]!==answer||!item.refs[g].every((r,j)=>{
+    const ref=prior.refs[g][j];
+    return ref.name===r.name&&ref.page===r.page&&ref.text===r.text
+   }))return;
+   labels.forEach((_,k)=>{
+    const value=grades[[old,g,k]];
+    if(typeof value==='boolean')kept[[i,g,k]]=value
+   })
+  })
+ });
+ return kept
+}
+function persist(){
+ try{localStorage.setItem('ds-eval-v2',JSON.stringify({data,grades,current}));$('save').textContent='已保存在本机'}
+ catch{$('save').textContent='请导出评分保存'}
+}
+function download(name,text){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function tally(g,k){
+ const a=data.map((_,i)=>grades[[i,g,k]]).filter(v=>typeof v==='boolean');
+ const yes=a.filter(Boolean).length;
+ return {yes,n:a.length,rate:a.length?(100*yes/a.length).toFixed(1)+'%':'待评'}
+}
+function backup(){
+ const summary=names.map((mode,g)=>({mode,...Object.fromEntries(metrics.map((m,k)=>[m,tally(g,k)]))}));
+ download('数据结构评测备份.json',JSON.stringify({data,grades,current,summary},null,2))
+}
+function openDialog(title,body){
+ $('heading').textContent=title;$('inside').innerHTML=body;modal.showModal();modal.scrollTop=0
+}
+function edit(){
+ openDialog('准备自己的 15 道题','<p>每行一道。下载后，把题目.txt 和生成评测数据_缓存.py 放进课件目录，运行脚本，再导入生成的 JSON 文件。</p><textarea id="questions"></textarea><button class="primary" onclick="saveQuestions()">下载题目.txt</button>');
+ $('questions').value=data.map(d=>d.q).join('\n')
+}
+function saveQuestions(){
+ const lines=$('questions').value.split('\n').map(q=>q.trim()).filter(Boolean);
+ if(lines.length!==15||new Set(lines).size!==15)return alert('请填写 15 道不同的问题，每行一道。');
+ download('题目.txt',lines.join('\n'))
+}
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const obj=JSON.parse(await f.text()), d=obj.data||obj, scores=obj.grades||mergeScores(d);
+  if(!valid(d)||!Object.entries(scores).every(([k,v])=>/^(?:[0-9]|1[0-4]),[0123],[012]$/.test(k)&&Number(k.split(',')[1])<d[0].answers.length&&typeof v==='boolean'))throw Error();
+  if(Object.keys(grades).length&&!confirm('导入后将有 '+Object.keys(scores).length+' 项评分。导入新数据时仅沿用题目、回答和依据相同的评分。切换题库前请先导出备份。继续吗？'))return;
+  data=d;grades=scores;current=0;persist();show(false)
+ }catch{alert('请导入本程序生成的 15 题数据或评分备份。')}
+};
+function refs(g,raw){
+ const item=data[current],list=item.refs[raw?1:g];
+ const rows=list.map((r,i)=>{
+  const j=item.refs[g].findIndex(x=>x.rank===i+1);
+  const tag=g<2?'':raw?(j<0?'':'入选第 '+(j+1)+' 位'):'原第 '+r.rank+' 位';
+  return '<details><summary>'+ (i+1)+'.　'+esc(r.name)+' · 第 '+r.page+' 页　<b>'+tag+'</b></summary><pre>'+esc(r.text)+'</pre></details>'
+ }).join('');
+ openDialog(groups[g]+' 组 · '+(raw?'原始候选 20 段':g>=2?'重排后 '+list.length+' 段':names[g]),'<p class="muted">按排名排列，点击页码查看课件原文。</p>'+rows)
+}
+function mark(g,k,v){
+ const key=[current,g,k];
+ if(grades[key]===v)delete grades[key];else grades[key]=v;
+ persist();update()
+}
+function update(){
+ const n=Object.keys(grades).length;
+ $('progress').max=data[0].answers.length*45; $('progressLabel').textContent='已评 '+n+' / '+$('progress').max+' 项';$('progress').value=n;
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',grades[b.dataset.key]===(b.value==='yes')));
+ document.querySelectorAll('nav button').forEach((b,i)=>{
+  const count=Object.keys(grades).filter(k=>k.startsWith(i+',')).length;
+  b.className=i===current?'active':count===data[i].answers.length*3?'done':count?'part':'';
+  b.title=data[i].q+' · 已评 '+count+'/'+(data[i].answers.length*3)
+ })
+}
+function go(i){current=i;show(false);window.scrollTo(0,0)}
+function card(g){
+ if(!data[current].answers[g])return '<section class="card"><div class="title"><span class="letter">D</span><h2>'+names[g]+'</h2></div><div class="answer">等待导入 D 组回答。<br><br>运行新版「生成评测数据_缓存.py」，再导入四组的「导入评测.json」。</div></section>';
+ const answer=esc(data[current].answers[g]);
+ const buttons=g>=2?'<button onclick="refs('+g+',true)">原始 20 段</button><button onclick="refs('+g+',false)">重排后 '+data[current].refs[g].length+' 段</button>':'<button onclick="refs('+g+',false)">查看 '+data[current].refs[g].length+' 段依据与页码</button>';
+ return '<section class="card"><div class="title"><span class="letter">'+groups[g]+'</span><h2>'+names[g]+'</h2></div><div class="answer">'+answer+'</div><div class="refs">'+buttons+'</div><div class="grades">'+labels.map((label,k)=>{
+ const attr=' data-key="'+[current,g,k]+'" ';
+ return '<div class="row"><span>'+label+'</span><div><button '+attr+'value="yes" onclick="mark('+g+','+k+',true)">是</button> <button class="no" '+attr+'value="no" onclick="mark('+g+','+k+',false)">否</button></div></div>'
+ }).join('')+'</div></section>'
+}
+function show(summary){
+ if(!data.length){$('view').innerHTML='<h1>请导入评测数据</h1><p>请选择生成的导入评测.json 文件。</p>';return}
+ stats=summary;
+ $('review').classList.toggle('active',!stats);$('report').classList.toggle('active',stats);
+ if(stats){
+ $('view').innerHTML='<h1>四种模式的评测结果</h1><p>每项比例 = 选择“是”的题数 ÷ 该项已评题数。未评项暂不计入，全部评完后每项分母为 15。</p><div class="box"><table><thead><tr><th>模式</th>'+metrics.map(m=>'<th>'+m+'</th>').join('')+'</tr></thead><tbody>'+names.map((name,g)=>'<tr><td>'+groups[g]+' · '+name+'</td>'+metrics.map((_,k)=>{
+ const s=tally(g,k);return '<td><b>'+s.rate+'</b><small>'+s.yes+' / '+s.n+' 已评</small></td>'
+ }).join('')+'</tr>').join('')+'</tbody></table></div><p>检索召回率按题统计。C 组按重排后 3 段、D 组按重排后 7 段评判，原始 20 段供追溯。</p><h2>逐题评分</h2><p class="muted">依次为回答、出处、检索。✓ 是　× 否　· 未评。点击题目可修改。</p><div class="box"><table><tr><th>问题</th><th>A 组</th><th>B 组</th><th>C 组</th><th>D 组</th></tr>'+data.map((d,i)=>'<tr><td><button onclick="go('+i+')">'+(i+1)+'. '+esc(d.q)+'</button></td>'+groups.map((_,g)=>'<td>'+labels.map((_,k)=>({true:'✓',false:'×'})[grades[[i,g,k]]]||'·').join('　')+'</td>').join('')+'</tr>').join('')+'</table></div>'
+ }else{
+ $('view').innerHTML='<nav>'+data.map((_,i)=>'<button onclick="go('+i+')">'+(i+1)+'</button>').join('')+'</nav><h1>'+esc(data[current].q)+'</h1><p class="muted">先看回答，再点开依据核对。C 组看重排后 3 段，D 组看重排后 7 段。再次点击选项可撤销。</p><div class="cards">'+[0,1,2,3].map(card).join('')+'</div><div class="foot"><button '+(current===0?'disabled':'')+' onclick="go('+(current-1)+')">上一题</button><small>第 '+(current+1)+' 题 / 共 15 题</small>'+(current===14?'<button class="primary" onclick="show(true)">查看汇总</button>':'<button class="primary" onclick="go('+(current+1)+')">下一题</button>')+'</div>';
+ const active=document.querySelectorAll('nav button')[current];active.parentElement.scrollLeft=active.offsetLeft-active.parentElement.clientWidth/2
+ }
+ update()
+}
+try{
+ const obj=JSON.parse(localStorage.getItem('ds-eval-v2'));
+ if(obj&&valid(obj.data)){data=obj.data;grades=obj.grades;current=obj.current;$('save').textContent='已恢复本机进度'}
+}catch{}
+show(false)
+</script></html>
