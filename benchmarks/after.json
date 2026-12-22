@@ -1,0 +1,591 @@
+{
+  "label": "after",
+  "dataset_split": "dev",
+  "dataset_sha256": "1c470a736dac6f3c9ee3e5eff52f3c52f1f3600524e902fb6e5ded7a0b71ec29",
+  "corpus": {
+    "第10章_排序.pdf": "23302217c889cd8591b525a406e87749850ccb9d89b39196e26bf5348f6cb58b",
+    "第1章_绪论.pdf": "30466a8a790c8624bf54e3d6ce4f4c9e97d78bc659817e371a3b702bd9045d81",
+    "第2章_线性表.pdf": "74851113c78de3f2a57e100d7ca0c34b5d57e9f70b60b668efea69187562deff",
+    "第3章_栈和队列.pdf": "c332beaa0ad1d295057cb913d0c8c643ad4af5e787d33158253f504383d0819b",
+    "第5章 数组与广义表.pdf": "a72bdea76ef48767f1f086bf67b6aefbc5180669f7150ae201d930a2962e9195",
+    "第6章_树和二叉树.pdf": "ed098baebcb841b7ec0b8305370f093a7abdd49d6f7072c6953fa4cd808bb9d8",
+    "第7章_图.pdf": "ed4a769ce2912bf66f6667bc496d9cd93b1cc0f708a7cb88bc18302303707a2c",
+    "第9章_查找.pdf": "10e94144441bb784991dd1000617356a4991c58e62d22c6536185c55c7b78f7b",
+    "第9章_查找2.pdf": "7ddc2c7ed0e454b3ee0d2bc627d8f96c00fe85241f6c9fe154f603cd0bed6306"
+  },
+  "embedding": "data/model",
+  "generation_model": "deepseek-flash",
+  "pipeline": "modular-query-gate-v1",
+  "prompt_version": "grounded-claims-v2",
+  "rag_entrypoint_sha256": "e43da4929f7e11037d5e5cc417aea9894a2f096bc7486c9891652f82016a7429",
+  "size": 384,
+  "overlap": 32,
+  "top_k": 5,
+  "threshold": 0.55,
+  "threshold_source": "original_REPORT.html_384_config",
+  "pages": 234,
+  "chunks": 387,
+  "rebuilt_index": true,
+  "setup_ms": 7953.2,
+  "retrieval_count": 20,
+  "answerable_count": 12,
+  "region_recall_at_5": 1.0,
+  "context_region_recall": 1.0,
+  "mean_search_ms": 3.121,
+  "live_request_limit": 2,
+  "live_request_count": 1,
+  "max_output_tokens_per_request": 384,
+  "max_live_context_chars": 1200,
+  "live_calls": [
+    {
+      "usage": {
+        "completion_tokens": 117,
+        "prompt_tokens": 771,
+        "total_tokens": 888,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 387
+      },
+      "status": "completed",
+      "finish_reason": "stop"
+    }
+  ],
+  "live_total_tokens": 888,
+  "live_results": [
+    {
+      "id": "q09",
+      "question": "单链表为什么只能单向遍历？",
+      "expected_status": "answered",
+      "result": {
+        "status": "answered",
+        "answer": "单链表的每个结点只包含一个指针，用于指明直接后继元素，因此结点之间的链接方向是单一的。 [1][2]\n\n由于单链表只能沿后继指针方向访问，查找某个结点总要从头开始，所以只能单向遍历。 [3]",
+        "sources": [
+          {
+            "id": "2f1d91a17e801b43406c-0",
+            "text": "(1)单链表\n•单链表——结点包含一个指针，指明直接后继元素。\n   head(头指针，存放链表的第一个结点的地址)\n                                          an ∧              a1          a2\n              (表中最后一个结点指针为空，                 p\n              表示链表到此结束)\n               【注: head==NULL 】   h",
+            "sources": [
+              {
+                "file": "第2章_线性表.pdf",
+                "chapter": "第2章_线性表",
+                "page": 6,
+                "region": 1,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  720.0,
+                  540.0
+                ]
+              }
+            ],
+            "score": 0.5485319495201111,
+            "citation_number": 1
+          },
+          {
+            "id": "089dab1be55e2d165597-0",
+            "text": "//线性表的单链表存储结构\ntypedef struct{\n   DataType data;\n   Node *next;\n}Node;",
+            "sources": [
+              {
+                "file": "第2章_线性表.pdf",
+                "chapter": "第2章_线性表",
+                "page": 24,
+                "region": 1,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  720.0,
+                  540.0
+                ]
+              }
+            ],
+            "score": 0.5246604681015015,
+            "citation_number": 2
+          },
+          {
+            "id": "5a3831eda4afcf64dfd1-0",
+            "text": "（2）循环链表\n  使单链表的最后一个元素结点的指针不为空，而指向表\n的第一个结点，使链表构成环状。\n  head\n                a1          a2                an\n  head ∧ （空表）\n    特点：可在任何位置上遍历整个链表。\n循环链表的优点：可显著提高查找的效率\n   在单链表中，查找某个结点，总要从头开始\n   在循环链表中，可从表中任一结点出发查找",
+            "sources": [
+              {
+                "file": "第2章_线性表.pdf",
+                "chapter": "第2章_线性表",
+                "page": 9,
+                "region": 1,
+                "bbox": [
+                  0.0,
+                  0.0,
+                  720.0,
+                  540.0
+                ]
+              }
+            ],
+            "score": 0.5604323744773865,
+            "citation_number": 3
+          }
+        ],
+        "claims": [
+          {
+            "text": "单链表的每个结点只包含一个指针，用于指明直接后继元素，因此结点之间的链接方向是单一的。",
+            "citation_ids": [
+              "2f1d91a17e801b43406c-0",
+              "089dab1be55e2d165597-0"
+            ]
+          },
+          {
+            "text": "由于单链表只能沿后继指针方向访问，查找某个结点总要从头开始，所以只能单向遍历。",
+            "citation_ids": [
+              "5a3831eda4afcf64dfd1-0"
+            ]
+          }
+        ],
+        "latency_ms": 1163,
+        "usage": {
+          "prompt_tokens": 771,
+          "completion_tokens": 117,
+          "total_tokens": 888
+        },
+        "request_attempts": 1,
+        "prompt_version": "grounded-claims-v2"
+      }
+    },
+    {
+      "id": "q41",
+      "question": "明天上海的天气如何？",
+      "expected_status": "refused",
+      "result": {
+        "status": "refused",
+        "answer": "未从当前资料检索到足够依据。",
+        "sources": [],
+        "claims": [],
+        "latency_ms": 0,
+        "usage": {},
+        "request_attempts": 0,
+        "prompt_version": "grounded-claims-v2"
+      }
+    }
+  ],
+  "retrieval_results": [
+    {
+      "id": "q01",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 6.93,
+      "hit_ids": [
+        "d4cd6ea845a7f15b2889-0",
+        "a3cf5fca53b49068db72-0",
+        "32ddd36e60fa005b6179-0",
+        "fee586e652f2a34a5a2c-0",
+        "e9768aca1b9887c431cf-0"
+      ],
+      "scores": [
+        0.7158836126327515,
+        0.6889992356300354,
+        0.6712822914123535,
+        0.6484867334365845,
+        0.632642388343811
+      ]
+    },
+    {
+      "id": "q02",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 3.12,
+      "hit_ids": [
+        "6ce70f1a2a5c1c80d016-0",
+        "7894d7b6855e4c828805-0",
+        "a105ba924d76893eae4f-0",
+        "e5b45f0e1657d88076f2-0",
+        "92bab0eebbf004af9256-0"
+      ],
+      "scores": [
+        0.6350902318954468,
+        0.5953112840652466,
+        0.5838821530342102,
+        0.551241934299469,
+        0.5489926338195801
+      ]
+    },
+    {
+      "id": "q05",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 3.4,
+      "hit_ids": [
+        "3279fd6c52347dd9a715-0",
+        "637dcbf57cf1769eb125-0",
+        "5c7c8a2086c7de0add51-0",
+        "618d00923919f3c7b2de-0",
+        "19e9fa852ad92ecd35a5-0"
+      ],
+      "scores": [
+        0.7373346090316772,
+        0.7362687587738037,
+        0.7305253744125366,
+        0.7194976806640625,
+        0.7157400846481323
+      ]
+    },
+    {
+      "id": "q07",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 2.49,
+      "hit_ids": [
+        "e9768aca1b9887c431cf-0",
+        "9bbf7d8c7a088a4a4876-0",
+        "141b644b3511bb91e1dc-0",
+        "88b4c250aeadce8a0d0f-0",
+        "2c397d052fa1110bcd73-0"
+      ],
+      "scores": [
+        0.7099261283874512,
+        0.6714558601379395,
+        0.6596068143844604,
+        0.6503636240959167,
+        0.6421651840209961
+      ]
+    },
+    {
+      "id": "q09",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 2.96,
+      "hit_ids": [
+        "5a3831eda4afcf64dfd1-0",
+        "4b67c1ea467db05ae00d-0",
+        "2f1d91a17e801b43406c-0",
+        "c1e48d758f1c5dfb0e4b-0",
+        "089dab1be55e2d165597-0"
+      ],
+      "scores": [
+        0.5604323744773865,
+        0.5507375597953796,
+        0.5485319495201111,
+        0.5302390456199646,
+        0.5246604681015015
+      ]
+    },
+    {
+      "id": "q11",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 3.12,
+      "hit_ids": [
+        "5a3831eda4afcf64dfd1-0",
+        "65ce8549521489795270-0",
+        "94162e6d64d380cce44e-0",
+        "0005a800b71eca626793-0",
+        "64caecceb88496fbc4ab-0"
+      ],
+      "scores": [
+        0.724166989326477,
+        0.7116851806640625,
+        0.6711075901985168,
+        0.6691778898239136,
+        0.6643846035003662
+      ]
+    },
+    {
+      "id": "q15",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 3.21,
+      "hit_ids": [
+        "8425681597897dfaac4c-0",
+        "35b1b70df813a96b7b44-0",
+        "37987cd1079c8e88d615-0",
+        "c8b567cf25cf9fbe31d9-0",
+        "06e1632f28eadc3fdb3d-0"
+      ],
+      "scores": [
+        0.675933837890625,
+        0.6614439487457275,
+        0.6460944414138794,
+        0.6369482278823853,
+        0.6280919313430786
+      ]
+    },
+    {
+      "id": "q17",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 3.07,
+      "hit_ids": [
+        "09b107f59dcce7da828f-0",
+        "35b1b70df813a96b7b44-0",
+        "ea9637e2a0885ff9addf-0",
+        "e38d7a08d4e61c7d8f82-0",
+        "37987cd1079c8e88d615-0"
+      ],
+      "scores": [
+        0.7539314031600952,
+        0.6054573059082031,
+        0.5845354199409485,
+        0.5791846513748169,
+        0.5655738711357117
+      ]
+    },
+    {
+      "id": "q22",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 3.16,
+      "hit_ids": [
+        "2d261da0133baa4a10d6-0",
+        "f52702bafc8e02e6f5ac-0",
+        "308901743b19e83e008d-0",
+        "394309c47a363d836e75-0",
+        "2c397d052fa1110bcd73-0"
+      ],
+      "scores": [
+        0.7885034084320068,
+        0.6658114194869995,
+        0.5940604209899902,
+        0.5848541259765625,
+        0.580274224281311
+      ]
+    },
+    {
+      "id": "q25",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 3.08,
+      "hit_ids": [
+        "2ff993f184d9bfbd1647-0",
+        "c03277eb762bd2ebe412-0",
+        "5bebac44ec2cda94fa0f-0",
+        "f25de4158cf0d767442d-0",
+        "28a4df73d7ac7a1dacc4-0"
+      ],
+      "scores": [
+        0.6581041216850281,
+        0.6418160200119019,
+        0.632474422454834,
+        0.6263147592544556,
+        0.6018288731575012
+      ]
+    },
+    {
+      "id": "q30",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 2.98,
+      "hit_ids": [
+        "b187edbba24a97de06ab-0",
+        "8e7f4641197dfb501529-0",
+        "27470d20d0e67d7a2bac-0",
+        "b128213c906cf29e183b-0",
+        "94b9f4f2ad63dd477c9e-0"
+      ],
+      "scores": [
+        0.7054641246795654,
+        0.5546331405639648,
+        0.5446739792823792,
+        0.5334563851356506,
+        0.5329579710960388
+      ]
+    },
+    {
+      "id": "q37",
+      "answerable": true,
+      "recall_at_5": 1.0,
+      "context_recall": 1.0,
+      "latency_ms": 2.45,
+      "hit_ids": [
+        "8d86e85eae7feb178973-0",
+        "109ac53dea550812b380-0",
+        "8d2f534e29895b884212-0",
+        "addbdee71a68246bbe3e-0",
+        "70bd19b7351e330f9bab-0"
+      ],
+      "scores": [
+        0.6778649687767029,
+        0.5664788484573364,
+        0.5568016767501831,
+        0.5529506206512451,
+        0.5528534054756165
+      ]
+    },
+    {
+      "id": "q41",
+      "answerable": false,
+      "recall_at_5": null,
+      "context_recall": null,
+      "latency_ms": 2.45,
+      "hit_ids": [
+        "ef7af8e709f724c3291e-0",
+        "637dcbf57cf1769eb125-0",
+        "6a57eb1bd7ac65227fcb-0",
+        "03c90c12f9c70d06c721-0",
+        "618d00923919f3c7b2de-0"
+      ],
+      "scores": [
+        0.3320193290710449,
+        0.2866654396057129,
+        0.27539652585983276,
+        0.27148544788360596,
+        0.27052974700927734
+      ]
+    },
+    {
+      "id": "q42",
+      "answerable": false,
+      "recall_at_5": null,
+      "context_recall": null,
+      "latency_ms": 2.95,
+      "hit_ids": [
+        "33a71c9a84dea9ed64e3-0",
+        "b6ce77143dc22b5c557d-0",
+        "7573e4c07f2f093c1db0-0",
+        "dfa563d47fd67e66b107-0",
+        "c9f6997fcc0ca1908ac1-0"
+      ],
+      "scores": [
+        0.432653546333313,
+        0.42765700817108154,
+        0.42654576897621155,
+        0.416984498500824,
+        0.4158128798007965
+      ]
+    },
+    {
+      "id": "q43",
+      "answerable": false,
+      "recall_at_5": null,
+      "context_recall": null,
+      "latency_ms": 2.43,
+      "hit_ids": [
+        "dbd18c1c9413e3339440-0",
+        "f1c81f9f3a91568b30ab-0",
+        "bf2965dd6677b4b8fbac-0",
+        "7573e4c07f2f093c1db0-0",
+        "dfa563d47fd67e66b107-0"
+      ],
+      "scores": [
+        0.440122127532959,
+        0.4286923408508301,
+        0.4285242557525635,
+        0.4139248728752136,
+        0.40473395586013794
+      ]
+    },
+    {
+      "id": "q44",
+      "answerable": false,
+      "recall_at_5": null,
+      "context_recall": null,
+      "latency_ms": 2.99,
+      "hit_ids": [
+        "511a2151ddfbc77d5260-0",
+        "6bc720f87491403f214f-0",
+        "e97ec2b8e8d0cc638004-0",
+        "5cc92257a9b921b8701e-0",
+        "1e156d04430b2f93bf76-0"
+      ],
+      "scores": [
+        0.47742217779159546,
+        0.4549981653690338,
+        0.45375365018844604,
+        0.4504696726799011,
+        0.4494922161102295
+      ]
+    },
+    {
+      "id": "q45",
+      "answerable": false,
+      "recall_at_5": null,
+      "context_recall": null,
+      "latency_ms": 3.03,
+      "hit_ids": [
+        "9aa1c61a4883e04ca77a-0",
+        "dbd18c1c9413e3339440-0",
+        "991c602adb80280d2168-0",
+        "0ea9983ceba389342096-0",
+        "7a3acb117afcbf124e63-0"
+      ],
+      "scores": [
+        0.45185065269470215,
+        0.4393956661224365,
+        0.430560827255249,
+        0.42099064588546753,
+        0.4127422869205475
+      ]
+    },
+    {
+      "id": "q46",
+      "answerable": false,
+      "recall_at_5": null,
+      "context_recall": null,
+      "latency_ms": 2.95,
+      "hit_ids": [
+        "dbd18c1c9413e3339440-0",
+        "f753d42ecbb95faf69be-0",
+        "a2d7202c7c23e86606dd-0",
+        "1f54f59911e53f69b2ff-0",
+        "60b084f94d0a84294468-0"
+      ],
+      "scores": [
+        0.5016793012619019,
+        0.3852118253707886,
+        0.3820892870426178,
+        0.3814701437950134,
+        0.37755638360977173
+      ]
+    },
+    {
+      "id": "q47",
+      "answerable": false,
+      "recall_at_5": null,
+      "context_recall": null,
+      "latency_ms": 2.64,
+      "hit_ids": [
+        "27470d20d0e67d7a2bac-0",
+        "f1c81f9f3a91568b30ab-0",
+        "bf2965dd6677b4b8fbac-0",
+        "8e7f4641197dfb501529-0",
+        "7573e4c07f2f093c1db0-0"
+      ],
+      "scores": [
+        0.4623439610004425,
+        0.46230798959732056,
+        0.4620743989944458,
+        0.4607727825641632,
+        0.43928343057632446
+      ]
+    },
+    {
+      "id": "q48",
+      "answerable": false,
+      "recall_at_5": null,
+      "context_recall": null,
+      "latency_ms": 3.01,
+      "hit_ids": [
+        "f3d141431bda93d90760-0",
+        "37a1073ce4aaa5b1f5b6-0",
+        "91171d4ed72b01ae9351-0",
+        "03c90c12f9c70d06c721-0",
+        "f25de4158cf0d767442d-0"
+      ],
+      "scores": [
+        0.5429823994636536,
+        0.4682084321975708,
+        0.4613402187824249,
+        0.4483771324157715,
+        0.44649720191955566
+      ]
+    }
+  ]
+}

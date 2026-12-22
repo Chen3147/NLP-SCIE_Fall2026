@@ -1,0 +1,7 @@
+{
+  "n_answerable_pairs": 28,
+  "only_128_correct": 0,
+  "only_384_correct": 1,
+  "exact_mcnemar_two_sided_p": 1.0,
+  "interpretation": "historical question-level paired comparison; no significant superiority claim"
+}

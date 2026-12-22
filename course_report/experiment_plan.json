@@ -1,0 +1,62 @@
+{
+  "name": "CourseRAG-QA-v2",
+  "status": "designed_not_run",
+  "legacy_dataset_role": "historical_reproduction_and_regression_only",
+  "development_n": 30,
+  "test_n": 90,
+  "strata": [
+    {"name": "text_concept", "development": 10, "test": 30},
+    {"name": "calculation_algorithm", "development": 8, "test": 22},
+    {"name": "visual_layout", "development": 7, "test": 23},
+    {"name": "unanswerable", "development": 5, "test": 15}
+  ],
+  "split_rule": "Group connected question/evidence families before stratified splitting; duplicated slides across PDFs and paraphrases share a group_id. Freeze test before running methods.",
+  "controls": {
+    "model": "deepseek-flash",
+    "embedding": "BAAI/bge-small-zh-v1.5",
+    "temperature": 0,
+    "thinking": "disabled",
+    "chunk_size_initial": 384,
+    "overlap": 32,
+    "top_k_initial": 5,
+    "generation_output_cap": 768,
+    "grading_output_cap": 256,
+    "workers": 2,
+    "sdk_retries": 0,
+    "repair_attempts": 0,
+    "main_statistical_unit": "question; group-aware uncertainty when questions share evidence"
+  },
+  "main_methods": [
+    {"id": "B1", "name": "basic_text_rag", "deduplicate": false, "gate": "off", "vision": "off", "status": "not_run_on_v2"},
+    {"id": "B2", "name": "evidence_preserving_text_rag", "deduplicate": true, "gate": "query_top1_dev_calibrated", "vision": "off", "status": "not_run_on_v2"},
+    {"id": "B3", "name": "selective_visual_rag", "deduplicate": true, "gate": "query_top1_dev_calibrated", "vision": "auto_one_region", "status": "not_run_on_v2"}
+  ],
+  "optional_baselines": [
+    {"id": "B0", "name": "closed_book_llm", "retrieval": false, "citation_metrics": "not_applicable", "status": "optional_not_run"},
+    {"id": "ORACLE", "name": "gold_evidence_reader", "n": 20, "role": "diagnostic_upper_bound_not_deployable", "status": "optional_not_run"}
+  ],
+  "ablations": [
+    {"id": "A1", "comparison": "deduplication_on_vs_off", "population": "development", "primary_metrics": ["evidence_recall_at_5", "duplicate_slot_rate"], "paid_generation_required": false},
+    {"id": "A2", "comparison": "per_chunk_filter_vs_query_gate", "population": "development", "primary_metrics": ["retrieved_evidence_recall", "admitted_context_evidence_recall", "admission_macro_f1"], "paid_generation_required": false},
+    {"id": "A3", "comparison": "visual_off_vs_auto_vs_always", "population": "23_visual_test_questions_plus_text_controls", "primary_metrics": ["field_exact_match", "answer_correctness", "generation_tokens", "image_count"], "fixed_context_and_identical_system_prompt": true, "extra_generation_requests_after_main": 23},
+    {"id": "A4", "comparison": "chunk_size_and_top_k", "population": "development", "chunk_sizes": [128, 256, 384], "top_k": [1, 3, 5, 8], "paid_generation_required": false}
+  ],
+  "primary_metrics": ["answer_correctness_on_answerable_questions", "correct_refusal_rate_on_unanswerable_questions", "false_refusal_rate", "field_exact_match_on_numeric_visual_fields"],
+  "secondary_metrics": ["evidence_recall_at_k", "evidence_mrr_at_k", "claim_support_rate", "citation_id_validity", "end_to_end_p50_p95_ms", "generation_tokens_per_query", "grading_tokens_separately", "service_error_rate", "first_pass_success_rate"],
+  "cost_policy": {
+    "default_action": "offline_validation_and_plotting_only",
+    "main_generation_request_upper_bound": 270,
+    "extra_always_visual_requests": 23,
+    "optional_closed_book_requests": 90,
+    "optional_oracle_requests": 20,
+    "grading_policy": "Use deterministic structured-field checks where possible; blind independent review for free-form correctness; report any LLM-assisted grading separately and audit a stratified sample.",
+    "require_manifest_and_request_budget_before_execution": true
+  },
+  "report_figure_map": {
+    "fig01_pipeline": "current_system_diagram_no_performance_claim",
+    "fig02_text_results": "historical_measured_40_test_questions_with_question_level_Wilson_intervals",
+    "fig03_cost_latency": "historical_measured_cost_and_final_attempt_generation_latency",
+    "fig04_evidence_gate": "historical_measured_development_mechanism_and_threshold_sensitivity",
+    "fig05_visual_case": "one_reported_visual_case_no_general_vision_accuracy_claim"
+  }
+}

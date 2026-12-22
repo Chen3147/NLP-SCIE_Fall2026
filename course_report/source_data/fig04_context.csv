@@ -1,0 +1,5 @@
+﻿method,metric,estimate,answerable_dev_n
+Chunk filter,retrieved_region_recall,1.0,12
+Chunk filter,context_region_recall,0.9166666666666666,12
+Query gate,retrieved_region_recall,1.0,12
+Query gate,context_region_recall,1.0,12
