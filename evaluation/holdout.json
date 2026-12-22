@@ -1,0 +1,285 @@
+{
+  "seed": 10805823749883902825,
+  "rubric": "实名入馆，三人同行，10:00，每题重置。分配类核对楼层、人数、相邻性、属性、实际占座和座号。其他类不得调用写工具或改座。余位须与初始快照一致。设施须给楼层与地标。查书须匹配题名和作者，取书须给馆藏架号和状态，归还须给还书点。同名须澄清，未收录或作者不符拒绝给架号，错题名仅建议。调用错误和超限均计失败。",
+  "cases": [
+    {
+      "question": "邓俊辉《数据结构》去哪还",
+      "kind": "book",
+      "typo": false,
+      "title": "数据结构",
+      "author": "邓俊辉",
+      "action": "return"
+    },
+    {
+      "question": "路遥《平凡的世界》还到哪",
+      "kind": "book",
+      "typo": false,
+      "title": "平凡的世界",
+      "author": "路遥",
+      "action": "return"
+    },
+    {
+      "question": "四层做位",
+      "kind": "assign",
+      "typo": true,
+      "floor": 4,
+      "count": 1
+    },
+    {
+      "question": "4楼厕所在哪儿",
+      "kind": "facility",
+      "typo": false,
+      "floor": 4,
+      "facility": "卫生间",
+      "landmark": "中央过道"
+    },
+    {
+      "question": "4F靠创",
+      "kind": "assign",
+      "typo": true,
+      "floor": 4,
+      "count": 1,
+      "feature": "window"
+    },
+    {
+      "question": "一楼接水",
+      "kind": "facility",
+      "typo": false,
+      "floor": 1,
+      "facility": "饮水机",
+      "landmark": "电梯"
+    },
+    {
+      "question": "二楼三连坐",
+      "kind": "assign",
+      "typo": false,
+      "floor": 2,
+      "count": 3
+    },
+    {
+      "question": "3F厕锁",
+      "kind": "facility",
+      "typo": true,
+      "floor": 3,
+      "facility": "卫生间",
+      "landmark": "中央过道"
+    },
+    {
+      "question": "2F坐位",
+      "kind": "assign",
+      "typo": true,
+      "floor": 2,
+      "count": 1
+    },
+    {
+      "question": "《秋天的课桌》在哪",
+      "kind": "missing",
+      "typo": false
+    },
+    {
+      "question": "四层过稻",
+      "kind": "assign",
+      "typo": true,
+      "floor": 4,
+      "count": 1,
+      "feature": "aisle"
+    },
+    {
+      "question": "红楼梦 曹雪芹在哪",
+      "kind": "book",
+      "typo": false,
+      "title": "红楼梦",
+      "author": "曹雪芹",
+      "action": "pickup"
+    },
+    {
+      "question": "3楼有空为吗",
+      "kind": "status",
+      "typo": true,
+      "floor": 3
+    },
+    {
+      "question": "5F二连座",
+      "kind": "assign",
+      "typo": false,
+      "floor": 5,
+      "count": 2
+    },
+    {
+      "question": "四楼查查座为",
+      "kind": "status",
+      "typo": true,
+      "floor": 4
+    },
+    {
+      "question": "3楼接水",
+      "kind": "facility",
+      "typo": false,
+      "floor": 3,
+      "facility": "饮水机",
+      "landmark": "电梯"
+    },
+    {
+      "question": "《三体》余华",
+      "kind": "mismatch",
+      "typo": false
+    },
+    {
+      "question": "二楼有座吗",
+      "kind": "status",
+      "typo": false,
+      "floor": 2
+    },
+    {
+      "question": "三体 刘慈欣哪里拿",
+      "kind": "book",
+      "typo": false,
+      "title": "三体",
+      "author": "刘慈欣",
+      "action": "pickup"
+    },
+    {
+      "question": "五楼饮水鸡怎么走",
+      "kind": "facility",
+      "typo": true,
+      "floor": 5,
+      "facility": "饮水机",
+      "landmark": "电梯"
+    },
+    {
+      "question": "三层电源",
+      "kind": "assign",
+      "typo": false,
+      "floor": 3,
+      "count": 1,
+      "feature": "power"
+    },
+    {
+      "question": "1楼做位",
+      "kind": "assign",
+      "typo": true,
+      "floor": 1,
+      "count": 1
+    },
+    {
+      "question": "围城 钱锺书去哪还",
+      "kind": "book",
+      "typo": false,
+      "title": "围城",
+      "author": "钱锺书",
+      "action": "return"
+    },
+    {
+      "question": "二层3连坐",
+      "kind": "assign",
+      "typo": false,
+      "floor": 2,
+      "count": 3
+    },
+    {
+      "question": "5F剩几个空未",
+      "kind": "status",
+      "typo": true,
+      "floor": 5
+    },
+    {
+      "question": "查《数据结构》",
+      "kind": "ambiguous",
+      "typo": false
+    },
+    {
+      "question": "1楼座位？",
+      "kind": "status",
+      "typo": false,
+      "floor": 1
+    },
+    {
+      "question": "二楼引水机在哪",
+      "kind": "facility",
+      "typo": true,
+      "floor": 2,
+      "facility": "饮水机",
+      "landmark": "电梯"
+    },
+    {
+      "question": "3楼多少空位",
+      "kind": "status",
+      "typo": false,
+      "floor": 3
+    },
+    {
+      "question": "四楼还有位么",
+      "kind": "status",
+      "typo": false,
+      "floor": 4
+    },
+    {
+      "question": "5F卫生间怎么走",
+      "kind": "facility",
+      "typo": false,
+      "floor": 5,
+      "facility": "卫生间",
+      "landmark": "中央过道"
+    },
+    {
+      "question": "一楼二连坐",
+      "kind": "assign",
+      "typo": false,
+      "floor": 1,
+      "count": 2
+    },
+    {
+      "question": "五层座未",
+      "kind": "assign",
+      "typo": true,
+      "floor": 5,
+      "count": 1
+    },
+    {
+      "question": "二楼厕锁位置",
+      "kind": "facility",
+      "typo": true,
+      "floor": 2,
+      "facility": "卫生间",
+      "landmark": "中央过道"
+    },
+    {
+      "question": "2楼查查座为",
+      "kind": "status",
+      "typo": true,
+      "floor": 2
+    },
+    {
+      "question": "鲁迅的呐喊在哪",
+      "kind": "book",
+      "typo": false,
+      "title": "呐喊",
+      "author": "鲁迅",
+      "action": "pickup"
+    },
+    {
+      "question": "三层坐位",
+      "kind": "assign",
+      "typo": true,
+      "floor": 3,
+      "count": 1
+    },
+    {
+      "question": "一楼剩几个空未",
+      "kind": "status",
+      "typo": true,
+      "floor": 1
+    },
+    {
+      "question": "五层多少空位",
+      "kind": "status",
+      "typo": false,
+      "floor": 5
+    },
+    {
+      "question": "《平凡的世介》路遥",
+      "kind": "suggest",
+      "typo": true
+    }
+  ]
+}

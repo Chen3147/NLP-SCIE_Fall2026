@@ -1,7 +1,44 @@
+# Local Python environment and build artifacts
 .venv/
 venv/
 __pycache__/
 .ipynb_checkpoints/
+*.py[cod]
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+wheels/
+*.whl
+
+# Secrets, local sessions and student records
 .env
-*.pyc
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+user-data/
+*.sqlite*
+*.db
+*.db-*
+*.log
+.tmp/
+evaluation/*-new.json*
+evaluation/my-*.jsonl
+evaluation/new-*.jsonl
+
+# Local weights, archives, editors and OS files
+models/
+*.gguf
+*.safetensors
+*.zip
+*.7z
+*.tar.gz
 .DS_Store
+Thumbs.db
+~$*
+.idea/
+.vscode/

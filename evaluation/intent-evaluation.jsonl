@@ -1,0 +1,80 @@
+{"kind": "intent", "input": "好舒服的天气，想坐窗边看书", "expected": {"domain": "闲聊", "followup": false}, "got": {"domain": "闲聊", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.48}
+{"kind": "intent", "input": "刚跑完步，好累", "expected": {"domain": "闲聊", "followup": false}, "got": {"domain": "闲聊", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.29}
+{"kind": "intent", "input": "太阳好大，帮我找个座", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "今天很开心，四楼还有座吗", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "今天心情不好，哪儿能打水", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "谢谢", "expected": {"domain": "闲聊", "followup": false}, "got": {"domain": "闲聊", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "再见", "expected": {"domain": "闲聊", "followup": false}, "got": {"domain": "闲聊", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.29}
+{"kind": "intent", "input": "今天天气怎么样", "expected": {"domain": "其他", "followup": false}, "got": {"domain": "其他", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.29}
+{"kind": "intent", "input": "上海下雨吗", "expected": {"domain": "其他", "followup": false}, "got": {"domain": "其他", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "帮我点个外卖", "expected": {"domain": "其他", "followup": false}, "got": {"domain": "其他", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "图书馆有花吗", "expected": {"domain": "其他", "followup": false}, "got": {"domain": "其他", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "什么是BFS", "expected": {"domain": "学习", "followup": false}, "got": {"domain": "学习", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "帮我安排两小时的数据结构自习", "expected": {"domain": "学习", "followup": false}, "got": {"domain": "学习", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "DFS为什么要递归", "expected": {"domain": "学习", "followup": false}, "got": {"domain": "学习", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "来一道练习", "expected": {"domain": "学习", "followup": false}, "got": {"domain": "学习", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.29}
+{"kind": "intent", "input": "三楼有座位吗", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.31}
+{"kind": "intent", "input": "四层做位", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.31}
+{"kind": "intent", "input": "四层过稻", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "五层座未", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.31}
+{"kind": "intent", "input": "3F厕锁", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "五楼饮水鸡怎么走", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "红楼梦 曹雪芹在哪", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "《三体》余华", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "查《数据结构》", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.34}
+{"kind": "intent", "input": "邓俊辉《数据结构》去哪还", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "二楼三连坐", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "那二楼呢", "expected": {"domain": "不清楚", "followup": false}, "got": {"domain": "不清楚", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "第二本", "expected": {"domain": "不清楚", "followup": false}, "got": {"domain": "不清楚", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "好", "expected": {"domain": "不清楚", "followup": false}, "got": {"domain": "不清楚", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.3}
+{"kind": "intent", "input": "那二楼呢", "expected": {"domain": "馆务", "followup": true}, "got": {"domain": "馆务", "followup": true, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "靠窗的呢", "expected": {"domain": "馆务", "followup": true}, "got": {"domain": "馆务", "followup": true, "offer_reply": "无提议"}, "passed": true, "seconds": 0.34}
+{"kind": "intent", "input": "第二本", "expected": {"domain": "馆务", "followup": true}, "got": {"domain": "馆务", "followup": true, "offer_reply": "无提议"}, "passed": true, "seconds": 0.34}
+{"kind": "intent", "input": "二楼有座位吗", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "换一个", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "我走了", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "退座", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "我的座位在哪", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.31}
+{"kind": "intent", "input": "那二楼呢", "expected": {"domain": "不清楚", "followup": false}, "got": {"domain": "不清楚", "followup": false, "offer_reply": "无提议"}, "passed": true, "seconds": 0.34}
+{"kind": "intent", "input": "四楼有座位吗", "expected": {"domain": "馆务", "followup": false}, "got": {"domain": "馆务", "followup": false, "offer_reply": "无关"}, "passed": true, "seconds": 0.34}
+{"kind": "intent", "input": "那二楼呢", "expected": {"domain": "馆务", "followup": true}, "got": {"domain": "馆务", "followup": true, "offer_reply": "无关"}, "passed": true, "seconds": 0.32}
+{"kind": "intent", "input": "好，查三楼", "expected": {"domain": "馆务", "followup": true}, "got": {"domain": "馆务", "followup": true, "offer_reply": "接受"}, "passed": true, "seconds": 0.33}
+{"kind": "offer", "input": "好", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.2}
+{"kind": "offer", "input": "好的", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.17}
+{"kind": "offer", "input": "要", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.17}
+{"kind": "offer", "input": "可以", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.16}
+{"kind": "offer", "input": "行", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.19}
+{"kind": "offer", "input": "嗯", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.16}
+{"kind": "offer", "input": "查吧", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.15}
+{"kind": "offer", "input": "那就查", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.13}
+{"kind": "offer", "input": "帮我查", "expected": "接受", "got": "接受", "passed": true, "seconds": 0.15}
+{"kind": "offer", "input": "不用了", "expected": "拒绝", "got": "拒绝", "passed": true, "seconds": 0.15}
+{"kind": "offer", "input": "不要", "expected": "拒绝", "got": "拒绝", "passed": true, "seconds": 0.16}
+{"kind": "offer", "input": "不需要", "expected": "拒绝", "got": "拒绝", "passed": true, "seconds": 0.15}
+{"kind": "offer", "input": "算了", "expected": "拒绝", "got": "拒绝", "passed": true, "seconds": 0.16}
+{"kind": "offer", "input": "先不查", "expected": "拒绝", "got": "拒绝", "passed": true, "seconds": 0.13}
+{"kind": "offer", "input": "暂时不用", "expected": "拒绝", "got": "拒绝", "passed": true, "seconds": 0.15}
+{"kind": "offer", "input": "不用了谢谢", "expected": "拒绝", "got": "拒绝", "passed": true, "seconds": 0.14}
+{"kind": "offer", "input": "谢谢", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.19}
+{"kind": "offer", "input": "再见", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.2}
+{"kind": "offer", "input": "四楼有座位吗", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.14}
+{"kind": "offer", "input": "那二楼呢", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.15}
+{"kind": "offer", "input": "靠窗的呢", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.16}
+{"kind": "offer", "input": "图书馆还有空位吗", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.14}
+{"kind": "offer", "input": "帮我查图书馆的空位", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.17}
+{"kind": "offer", "input": "那就查三楼的吧", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.14}
+{"kind": "offer", "input": "好，查三楼", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.14}
+{"kind": "offer", "input": "今天天气怎么样", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.14}
+{"kind": "offer", "input": "什么是BFS", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.14}
+{"kind": "offer", "input": "图书馆有花吗", "expected": "无关", "got": "无关", "passed": true, "seconds": 0.16}
+{"kind": "followup", "input": "那二楼呢", "expected": [["二楼"], ["座位", "空位"]], "got": "二楼有座位吗？", "passed": true, "seconds": 0.26}
+{"kind": "followup", "input": "那二楼呢", "expected": [["二楼"], ["三连座", "三连坐", "3连座", "3连坐"]], "got": "二楼有三连座吗？", "passed": true, "seconds": 0.27}
+{"kind": "followup", "input": "靠窗的呢", "expected": [["三楼"], ["靠窗"], ["三连座", "三连坐", "3连座", "3连坐"]], "got": "三楼靠窗的三连座有吗？", "passed": true, "seconds": 0.27}
+{"kind": "followup", "input": "那二楼呢", "expected": [["二楼"], ["饮水机", "接水", "打水"]], "got": "二楼饮水机在哪？", "passed": true, "seconds": 0.24}
+{"kind": "followup", "input": "第二本", "expected": [["严蔚敏"], ["吴伟民"]], "got": "《数据结构》严蔚敏、吴伟民在哪？", "passed": true, "seconds": 0.26}
+{"kind": "followup", "input": "在哪还", "expected": [["严蔚敏", "吴伟民"], ["还"]], "got": "《数据结构》严蔚敏、吴伟民在哪还？", "passed": true, "seconds": 0.26}
+{"kind": "followup", "input": "那二楼呢", "expected": [["二楼"], ["靠窗"]], "got": "二楼有靠窗空位吗？", "passed": true, "seconds": 0.25}
+{"kind": "followup", "input": "那上面一层呢", "expected": [["四楼"], ["靠窗"]], "got": "四楼有靠窗空位吗？", "passed": true, "seconds": 0.25}
+{"kind": "followup", "input": "不用了", "expected": "空字符串", "got": "", "passed": true, "seconds": 0.2}
+{"kind": "followup", "input": "谢谢", "expected": "空字符串", "got": "", "passed": true, "seconds": 0.19}
+{"kind": "followup", "input": "那二楼呢", "expected": [["二楼"], ["靠窗"]], "got": "二楼有靠窗空位吗？", "passed": true, "seconds": 0.22}

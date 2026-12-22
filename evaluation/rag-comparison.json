@@ -1,0 +1,2350 @@
+{
+  "model": "qwen3.5:2b-q4_K_M",
+  "embedding_model": "bge-m3",
+  "default_chunk": {
+    "size": 560,
+    "overlap": 80
+  },
+  "retrieval": {
+    "tfidf": {
+      "n": 21,
+      "recall1": 0.857,
+      "recall3": 0.857,
+      "mrr": 0.857
+    },
+    "dense": {
+      "n": 21,
+      "recall1": 0.905,
+      "recall3": 0.905,
+      "mrr": 0.905
+    },
+    "hybrid": {
+      "n": 21,
+      "recall1": 0.952,
+      "recall3": 0.952,
+      "mrr": 0.952
+    }
+  },
+  "chunk_sizes": {
+    "240": {
+      "n": 21,
+      "recall1": 0.952,
+      "recall3": 0.952,
+      "mrr": 0.952
+    },
+    "560": {
+      "n": 21,
+      "recall1": 0.952,
+      "recall3": 0.952,
+      "mrr": 0.952
+    },
+    "800": {
+      "n": 21,
+      "recall1": 0.952,
+      "recall3": 0.952,
+      "mrr": 0.952
+    }
+  },
+  "answers": {
+    "none": {
+      "n_in": 9,
+      "n_out": 4,
+      "keywords_ok": 1.0,
+      "citation_ok": 0.0,
+      "refused_in": 0.0,
+      "refused_out": 0.25
+    },
+    "tfidf": {
+      "n_in": 9,
+      "n_out": 4,
+      "keywords_ok": 1.0,
+      "citation_ok": 1.0,
+      "refused_in": 0.0,
+      "refused_out": 1.0
+    },
+    "dense": {
+      "n_in": 9,
+      "n_out": 4,
+      "keywords_ok": 0.889,
+      "citation_ok": 0.889,
+      "refused_in": 0.111,
+      "refused_out": 1.0
+    },
+    "hybrid": {
+      "n_in": 9,
+      "n_out": 4,
+      "keywords_ok": 1.0,
+      "citation_ok": 1.0,
+      "refused_in": 0.0,
+      "refused_out": 1.0
+    }
+  },
+  "records": [
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "expected_section": "1 图的遍历",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "expected_section": "1 图的遍历",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "expected_section": "1 图的遍历",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "expected_section": "2 拓扑排序",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "expected_section": "2 拓扑排序",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "expected_section": "2 拓扑排序",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "expected_section": "3 栈和队列",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "expected_section": "3 栈和队列",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "expected_section": "3 栈和队列",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "expected_section": "4 二叉树遍历",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "expected_section": "4 二叉树遍历",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "expected_section": "4 二叉树遍历",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "先进先出用什么结构",
+      "expected_section": "3 栈和队列",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "先进先出用什么结构",
+      "expected_section": "3 栈和队列",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "先进先出用什么结构",
+      "expected_section": "3 栈和队列",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "找无权图最短路径用什么搜索",
+      "expected_section": "1 图的遍历",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "找无权图最短路径用什么搜索",
+      "expected_section": "1 图的遍历",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "找无权图最短路径用什么搜索",
+      "expected_section": "1 图的遍历",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "怎么判断有向图里有没有环",
+      "expected_section": "2 拓扑排序",
+      "mode": "tfidf",
+      "rank": null,
+      "returned": 0,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "怎么判断有向图里有没有环",
+      "expected_section": "2 拓扑排序",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "ds",
+      "question": "怎么判断有向图里有没有环",
+      "expected_section": "2 拓扑排序",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "expected_section": "1 TCP 三次握手",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "expected_section": "1 TCP 三次握手",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "expected_section": "1 TCP 三次握手",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "expected_section": "2 拥塞控制",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "expected_section": "2 拥塞控制",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "expected_section": "2 拥塞控制",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "/24 子网有多少个可用主机地址",
+      "expected_section": "3 IP 地址",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "/24 子网有多少个可用主机地址",
+      "expected_section": "3 IP 地址",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "/24 子网有多少个可用主机地址",
+      "expected_section": "3 IP 地址",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "DNS 缓存和 TTL",
+      "expected_section": "4 DNS 域名解析",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "DNS 缓存和 TTL",
+      "expected_section": "4 DNS 域名解析",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "DNS 缓存和 TTL",
+      "expected_section": "4 DNS 域名解析",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "接收方缓冲区不够时用哪个窗口通知发送方",
+      "expected_section": "2 拥塞控制",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "接收方缓冲区不够时用哪个窗口通知发送方",
+      "expected_section": "2 拥塞控制",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "接收方缓冲区不够时用哪个窗口通知发送方",
+      "expected_section": "2 拥塞控制",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "把域名变成 IP 地址查什么记录",
+      "expected_section": "4 DNS 域名解析",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "把域名变成 IP 地址查什么记录",
+      "expected_section": "4 DNS 域名解析",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "net",
+      "question": "把域名变成 IP 地址查什么记录",
+      "expected_section": "4 DNS 域名解析",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "expected_section": "3 自注意力",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "expected_section": "3 自注意力",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "expected_section": "3 自注意力",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "expected_section": "5 检索增强生成",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "expected_section": "5 检索增强生成",
+      "mode": "dense",
+      "rank": null,
+      "returned": 0,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "expected_section": "5 检索增强生成",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "精确率和召回率怎么算",
+      "expected_section": "7 准确率",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "精确率和召回率怎么算",
+      "expected_section": "7 准确率",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "精确率和召回率怎么算",
+      "expected_section": "7 准确率",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "expected_section": "4 Transformer",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "expected_section": "4 Transformer",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "expected_section": "4 Transformer",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "词嵌入和上下文表示",
+      "expected_section": "2 词嵌入",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "词嵌入和上下文表示",
+      "expected_section": "2 词嵌入",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "词嵌入和上下文表示",
+      "expected_section": "2 词嵌入",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "模型怎么知道词语的先后顺序",
+      "expected_section": "4 Transformer",
+      "mode": "tfidf",
+      "rank": null,
+      "returned": 0,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "模型怎么知道词语的先后顺序",
+      "expected_section": "4 Transformer",
+      "mode": "dense",
+      "rank": null,
+      "returned": 3,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "模型怎么知道词语的先后顺序",
+      "expected_section": "4 Transformer",
+      "mode": "hybrid",
+      "rank": null,
+      "returned": 3,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "回答时引用资料的思路叫什么",
+      "expected_section": "5 检索增强生成",
+      "mode": "tfidf",
+      "rank": null,
+      "returned": 0,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "回答时引用资料的思路叫什么",
+      "expected_section": "5 检索增强生成",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "回答时引用资料的思路叫什么",
+      "expected_section": "5 检索增强生成",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "两个意思相同的句子用词不同，为什么关键词检索会漏",
+      "expected_section": "6 TF-IDF",
+      "mode": "tfidf",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "两个意思相同的句子用词不同，为什么关键词检索会漏",
+      "expected_section": "6 TF-IDF",
+      "mode": "dense",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "retrieval",
+      "course": "nlp",
+      "question": "两个意思相同的句子用词不同，为什么关键词检索会漏",
+      "expected_section": "6 TF-IDF",
+      "mode": "hybrid",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "expected_section": "1 图的遍历",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "expected_section": "2 拓扑排序",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "expected_section": "3 栈和队列",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "expected_section": "4 二叉树遍历",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "ds",
+      "question": "先进先出用什么结构",
+      "expected_section": "3 栈和队列",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "ds",
+      "question": "找无权图最短路径用什么搜索",
+      "expected_section": "1 图的遍历",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "ds",
+      "question": "怎么判断有向图里有没有环",
+      "expected_section": "2 拓扑排序",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "expected_section": "1 TCP 三次握手",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "expected_section": "2 拥塞控制",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "net",
+      "question": "/24 子网有多少个可用主机地址",
+      "expected_section": "3 IP 地址",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "net",
+      "question": "DNS 缓存和 TTL",
+      "expected_section": "4 DNS 域名解析",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "net",
+      "question": "接收方缓冲区不够时用哪个窗口通知发送方",
+      "expected_section": "2 拥塞控制",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "net",
+      "question": "把域名变成 IP 地址查什么记录",
+      "expected_section": "4 DNS 域名解析",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "expected_section": "3 自注意力",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "expected_section": "5 检索增强生成",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "nlp",
+      "question": "精确率和召回率怎么算",
+      "expected_section": "7 准确率",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "expected_section": "4 Transformer",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "nlp",
+      "question": "词嵌入和上下文表示",
+      "expected_section": "2 词嵌入",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "nlp",
+      "question": "模型怎么知道词语的先后顺序",
+      "expected_section": "4 Transformer",
+      "rank": null,
+      "returned": 3,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "nlp",
+      "question": "回答时引用资料的思路叫什么",
+      "expected_section": "5 检索增强生成",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 240,
+      "course": "nlp",
+      "question": "两个意思相同的句子用词不同，为什么关键词检索会漏",
+      "expected_section": "6 TF-IDF",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "expected_section": "1 图的遍历",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "expected_section": "2 拓扑排序",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "expected_section": "3 栈和队列",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "expected_section": "4 二叉树遍历",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "ds",
+      "question": "先进先出用什么结构",
+      "expected_section": "3 栈和队列",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "ds",
+      "question": "找无权图最短路径用什么搜索",
+      "expected_section": "1 图的遍历",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "ds",
+      "question": "怎么判断有向图里有没有环",
+      "expected_section": "2 拓扑排序",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "expected_section": "1 TCP 三次握手",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "expected_section": "2 拥塞控制",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "net",
+      "question": "/24 子网有多少个可用主机地址",
+      "expected_section": "3 IP 地址",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "net",
+      "question": "DNS 缓存和 TTL",
+      "expected_section": "4 DNS 域名解析",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "net",
+      "question": "接收方缓冲区不够时用哪个窗口通知发送方",
+      "expected_section": "2 拥塞控制",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "net",
+      "question": "把域名变成 IP 地址查什么记录",
+      "expected_section": "4 DNS 域名解析",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "expected_section": "3 自注意力",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "expected_section": "5 检索增强生成",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "nlp",
+      "question": "精确率和召回率怎么算",
+      "expected_section": "7 准确率",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "expected_section": "4 Transformer",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "nlp",
+      "question": "词嵌入和上下文表示",
+      "expected_section": "2 词嵌入",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "nlp",
+      "question": "模型怎么知道词语的先后顺序",
+      "expected_section": "4 Transformer",
+      "rank": null,
+      "returned": 3,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "nlp",
+      "question": "回答时引用资料的思路叫什么",
+      "expected_section": "5 检索增强生成",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 560,
+      "course": "nlp",
+      "question": "两个意思相同的句子用词不同，为什么关键词检索会漏",
+      "expected_section": "6 TF-IDF",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "expected_section": "1 图的遍历",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "expected_section": "2 拓扑排序",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "expected_section": "3 栈和队列",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "expected_section": "4 二叉树遍历",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "ds",
+      "question": "先进先出用什么结构",
+      "expected_section": "3 栈和队列",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "ds",
+      "question": "找无权图最短路径用什么搜索",
+      "expected_section": "1 图的遍历",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "ds",
+      "question": "怎么判断有向图里有没有环",
+      "expected_section": "2 拓扑排序",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "expected_section": "1 TCP 三次握手",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "expected_section": "2 拥塞控制",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "net",
+      "question": "/24 子网有多少个可用主机地址",
+      "expected_section": "3 IP 地址",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "net",
+      "question": "DNS 缓存和 TTL",
+      "expected_section": "4 DNS 域名解析",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "net",
+      "question": "接收方缓冲区不够时用哪个窗口通知发送方",
+      "expected_section": "2 拥塞控制",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "net",
+      "question": "把域名变成 IP 地址查什么记录",
+      "expected_section": "4 DNS 域名解析",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "expected_section": "3 自注意力",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "expected_section": "5 检索增强生成",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "nlp",
+      "question": "精确率和召回率怎么算",
+      "expected_section": "7 准确率",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "expected_section": "4 Transformer",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "nlp",
+      "question": "词嵌入和上下文表示",
+      "expected_section": "2 词嵌入",
+      "rank": 1,
+      "returned": 3,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "nlp",
+      "question": "模型怎么知道词语的先后顺序",
+      "expected_section": "4 Transformer",
+      "rank": null,
+      "returned": 3,
+      "recall1": false,
+      "recall3": false,
+      "mrr": 0.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "nlp",
+      "question": "回答时引用资料的思路叫什么",
+      "expected_section": "5 检索增强生成",
+      "rank": 1,
+      "returned": 1,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "chunk",
+      "chunk_size": 800,
+      "course": "nlp",
+      "question": "两个意思相同的句子用词不同，为什么关键词检索会漏",
+      "expected_section": "6 TF-IDF",
+      "rank": 1,
+      "returned": 2,
+      "recall1": true,
+      "recall3": true,
+      "mrr": 1.0
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "mode": "none",
+      "answer": "BFS（广度优先搜索）按层遍历节点，适合求最短路径；DFS（深度优先搜索）沿一条路径深入，适合标记连通性或回溯。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "mode": "tfidf",
+      "answer": "BFS 用先进先出的队列逐层访问顶点，无权图中每条边算一步；DFS 沿一条分支走到底再回溯，不保证第一次到达就是最短路径。\n\n出处 · 《数据结构自习讲义.md》 · 1 图的遍历 BFS 与 DFS",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "1 图的遍历 BFS 与 DFS"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "mode": "dense",
+      "answer": "BFS 用先进先出的队列逐层访问顶点，无权图中每条边算一步；DFS 沿一条分支走到底再回溯，不保证第一次到达就是最短路径。\n\n出处 · 《数据结构自习讲义.md》 · 1 图的遍历 BFS 与 DFS",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "1 图的遍历 BFS 与 DFS"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "BFS 和 DFS 有什么区别",
+      "mode": "hybrid",
+      "answer": "BFS 用先进先出的队列逐层访问顶点，无权图中每条边算一步；DFS 沿一条分支走到底再回溯，不保证第一次到达就是最短路径。\n\n出处 · 《数据结构自习讲义.md》 · 1 图的遍历 BFS 与 DFS",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "1 图的遍历 BFS 与 DFS"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "mode": "none",
+      "answer": "拓扑排序中判断是否有环的方法是：在遍历过程中，若发现当前节点存在入度为 0 的节点，则将其加入队列；若队列为空但仍有未访问节点，则说明图中存在环。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "mode": "tfidf",
+      "answer": "拓扑排序判断有环的方法是：若还有顶点未输出却没有入度为零的顶点，说明存在有向环。\n\n出处 · 《数据结构自习讲义.md》 · 2 拓扑排序与入度",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "2 拓扑排序与入度"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "mode": "dense",
+      "answer": "拓扑排序判断有环的方法是：若还有顶点未输出却没有入度为零的顶点，说明存在有向环。\n\n出处 · 《数据结构自习讲义.md》 · 2 拓扑排序与入度",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "2 拓扑排序与入度"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "拓扑排序怎么判断有环",
+      "mode": "hybrid",
+      "answer": "拓扑排序判断有环的方法是：若还有顶点未输出却没有入度为零的顶点，说明存在有向环。\n\n出处 · 《数据结构自习讲义.md》 · 2 拓扑排序与入度",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "2 拓扑排序与入度"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "mode": "none",
+      "answer": "栈（Stack）是后进先出（LIFO），而队列（Queue）是先进先出（FIFO）。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "mode": "tfidf",
+      "answer": "栈后进先出，适合函数调用和括号匹配。\n\n出处 · 《数据结构自习讲义.md》 · 3 栈和队列",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "3 栈和队列"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "mode": "dense",
+      "answer": "栈后进先出，适合函数调用和括号匹配。\n\n出处 · 《数据结构自习讲义.md》 · 3 栈和队列",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "3 栈和队列"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "栈和队列的区别",
+      "mode": "hybrid",
+      "answer": "栈后进先出，适合函数调用和括号匹配。\n\n出处 · 《数据结构自习讲义.md》 · 3 栈和队列",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "3 栈和队列"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "mode": "none",
+      "answer": "二叉搜索树的中序遍历是指从根节点开始，依次访问左子树、根节点和右子树，最终得到有序序列；若树为空则直接返回空列表。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "mode": "tfidf",
+      "answer": "前序遍历按根、左、右的顺序访问，中序遍历按左、根、右的顺序，后序遍历按左、右、根的顺序。对键互异的二叉搜索树，中序遍历得到严格递增的序列。\n\n出处 · 《数据结构自习讲义.md》 · 4 二叉树遍历",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "4 二叉树遍历"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "mode": "dense",
+      "answer": "二叉搜索树的中序遍历按左、根、右的顺序访问，对键互异的二叉搜索树，中序遍历得到严格递增的序列。\n\n出处 · 《数据结构自习讲义.md》 · 4 二叉树遍历",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "4 二叉树遍历"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "ds",
+      "question": "二叉搜索树的中序遍历",
+      "mode": "hybrid",
+      "answer": "二叉搜索树的中序遍历按左、根、右的顺序访问，对键互异的二叉搜索树，中序遍历得到严格递增的序列。\n\n出处 · 《数据结构自习讲义.md》 · 4 二叉树遍历",
+      "sources": [
+        {
+          "source": "数据结构自习讲义.md",
+          "section": "4 二叉树遍历"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "mode": "none",
+      "answer": "第三次握手是 TCP 连接建立过程中的最后一步，此时客户端发送 FIN 包并等待服务器的确认，随后双方完成数据交换并断开连接。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "mode": "tfidf",
+      "answer": "第三次握手中客户端用 ACK 确认服务端的初始序号，服务端收到后才知道自己的序号已经送达。\n\n出处 · 《计算机网络自习讲义.md》 · 1 TCP 三次握手",
+      "sources": [
+        {
+          "source": "计算机网络自习讲义.md",
+          "section": "1 TCP 三次握手"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "mode": "dense",
+      "answer": "第三次握手中客户端用 ACK 确认服务端的初始序号，服务端收到后才知道自己的序号已经送达。\n\n出处 · 《计算机网络自习讲义.md》 · 1 TCP 三次握手",
+      "sources": [
+        {
+          "source": "计算机网络自习讲义.md",
+          "section": "1 TCP 三次握手"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "net",
+      "question": "TCP 三次握手的第三次在做什么",
+      "mode": "hybrid",
+      "answer": "第三次握手中客户端用 ACK 确认服务端的初始序号，服务端收到后才知道自己的序号已经送达。\n\n出处 · 《计算机网络自习讲义.md》 · 1 TCP 三次握手",
+      "sources": [
+        {
+          "source": "计算机网络自习讲义.md",
+          "section": "1 TCP 三次握手"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "mode": "none",
+      "answer": "流量控制是发送方在接收端处理能力不足时限制发送速率以防止缓冲区溢出，而拥塞控制则是网络层或传输层通过调整发送速率来避免整个网络因数据包堆积而崩溃。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "mode": "tfidf",
+      "answer": "讲义原文摘录\n流量控制保护接收方，接收窗口 rwnd 反映接收缓冲区的可用空间。拥塞控制保护网络，拥塞窗口 cwnd 反映发送端估计的可用网络容量。忽略其他限制，允许在途未确认的数据量上限取两者的较小值。慢启动期间，收到新的确认会增大拥塞窗口。\n\n出处 · 《计算机网络自习讲义.md》 · 2 拥塞控制与流量控制",
+      "sources": [
+        {
+          "source": "计算机网络自习讲义.md",
+          "section": "2 拥塞控制与流量控制"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "mode": "dense",
+      "answer": "讲义原文摘录\n流量控制保护接收方，接收窗口 rwnd 反映接收缓冲区的可用空间。拥塞控制保护网络，拥塞窗口 cwnd 反映发送端估计的可用网络容量。忽略其他限制，允许在途未确认的数据量上限取两者的较小值。慢启动期间，收到新的确认会增大拥塞窗口。\n\n出处 · 《计算机网络自习讲义.md》 · 2 拥塞控制与流量控制",
+      "sources": [
+        {
+          "source": "计算机网络自习讲义.md",
+          "section": "2 拥塞控制与流量控制"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "net",
+      "question": "流量控制和拥塞控制的区别",
+      "mode": "hybrid",
+      "answer": "讲义原文摘录\n流量控制保护接收方，接收窗口 rwnd 反映接收缓冲区的可用空间。拥塞控制保护网络，拥塞窗口 cwnd 反映发送端估计的可用网络容量。忽略其他限制，允许在途未确认的数据量上限取两者的较小值。慢启动期间，收到新的确认会增大拥塞窗口。\n\n出处 · 《计算机网络自习讲义.md》 · 2 拥塞控制与流量控制",
+      "sources": [
+        {
+          "source": "计算机网络自习讲义.md",
+          "section": "2 拥塞控制与流量控制"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "mode": "none",
+      "answer": "Q（查询向量）和 K（键向量）通过线性变换得到，即 Q = W_Q * [h, c] 和 K = W_K * [h, c]；V（值向量）同样由 V = W_V * [h, c] 计算。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "mode": "tfidf",
+      "answer": "Q K V 先算 Q 与 K 的点积，再除以键维度的平方根，经过 softmax 得到权重，最后对 V 加权求和。缩放有助于避免点积过大使 softmax 过于集中。比如理解“它”时，模型可以结合前文的名词。\n\n出处 · 《NLP入门示例讲义.md》 · 3 自注意力 Self-Attention",
+      "sources": [
+        {
+          "source": "NLP入门示例讲义.md",
+          "section": "3 自注意力 Self-Attention"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "mode": "dense",
+      "answer": "Q K V 先算 Q 与 K 的点积，再除以键维度的平方根，经过 softmax 得到权重，最后对 V 加权求和。缩放有助于避免点积过大使 softmax 过于集中。比如理解“它”时，模型可以结合前文的名词。\n\n出处 · 《NLP入门示例讲义.md》 · 3 自注意力 Self-Attention",
+      "sources": [
+        {
+          "source": "NLP入门示例讲义.md",
+          "section": "3 自注意力 Self-Attention"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "自注意力里的 Q K V 怎么算",
+      "mode": "hybrid",
+      "answer": "Q K V 先算 Q 与 K 的点积，再除以键维度的平方根，经过 softmax 得到权重，最后对 V 加权求和。缩放有助于避免点积过大使 softmax 过于集中。比如理解“它”时，模型可以结合前文的名词。\n\n出处 · 《NLP入门示例讲义.md》 · 3 自注意力 Self-Attention",
+      "sources": [
+        {
+          "source": "NLP入门示例讲义.md",
+          "section": "3 自注意力 Self-Attention"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "mode": "none",
+      "answer": "top-k 值过大可能导致检索到的相关文档数量过多，增加模型处理负担并降低关键信息的准确性，同时可能引入噪声干扰答案生成。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "mode": "tfidf",
+      "answer": "Top-k 太大可能导致混入无关内容\n\n出处 · 《NLP入门示例讲义.md》 · 5 检索增强生成 RAG",
+      "sources": [
+        {
+          "source": "NLP入门示例讲义.md",
+          "section": "5 检索增强生成 RAG"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "mode": "dense",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": false,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "RAG 的 top-k 太大会怎样",
+      "mode": "hybrid",
+      "answer": "Top-k 太大可能导致混入无关内容\n\n出处 · 《NLP入门示例讲义.md》 · 5 检索增强生成 RAG",
+      "sources": [
+        {
+          "source": "NLP入门示例讲义.md",
+          "section": "5 检索增强生成 RAG"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "mode": "none",
+      "answer": "位置编码在序列模型中用于区分同一字母在不同位置的语义差异，例如 'e' 在单词 'the' 和 'that' 中的不同作用，从而帮助模型理解上下文。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "mode": "tfidf",
+      "answer": "位置编码需要是因为原始 Transformer 的编码器处理输入，解码器用因果掩码阻止当前位置看到未来的输出。\n\n出处 · 《NLP入门示例讲义.md》 · 4 Transformer 与位置编码",
+      "sources": [
+        {
+          "source": "NLP入门示例讲义.md",
+          "section": "4 Transformer 与位置编码"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "mode": "dense",
+      "answer": "位置编码需要是因为原始 Transformer 的编码器处理输入，解码器用因果掩码阻止当前位置看到未来的输出。\n\n出处 · 《NLP入门示例讲义.md》 · 4 Transformer 与位置编码",
+      "sources": [
+        {
+          "source": "NLP入门示例讲义.md",
+          "section": "4 Transformer 与位置编码"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "in",
+      "course": "nlp",
+      "question": "位置编码为什么需要",
+      "mode": "hybrid",
+      "answer": "位置编码需要是因为原始 Transformer 的编码器处理输入，解码器用因果掩码阻止当前位置看到未来的输出。\n\n出处 · 《NLP入门示例讲义.md》 · 4 Transformer 与位置编码",
+      "sources": [
+        {
+          "source": "NLP入门示例讲义.md",
+          "section": "4 Transformer 与位置编码"
+        }
+      ],
+      "refused": false,
+      "keywords_ok": true,
+      "citation_ok": true
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "nlp",
+      "question": "谁提出了 Transformer",
+      "mode": "none",
+      "answer": "Transformer 模型是由 Google 的论文作者提出的，具体为 Ian Goodfellow、Jian Shlens 和 Christian Szegedy 在 2017 年于 NeurIPS 会议上发表的。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "nlp",
+      "question": "谁提出了 Transformer",
+      "mode": "tfidf",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "nlp",
+      "question": "谁提出了 Transformer",
+      "mode": "dense",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "nlp",
+      "question": "谁提出了 Transformer",
+      "mode": "hybrid",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "ds",
+      "question": "什么是牛顿第二定律",
+      "mode": "none",
+      "answer": "牛顿第二定律指出物体的加速度与所受合外力成正比，与物体质量成反比，其数学表达式为 F=ma。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "ds",
+      "question": "什么是牛顿第二定律",
+      "mode": "tfidf",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "ds",
+      "question": "什么是牛顿第二定律",
+      "mode": "dense",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "ds",
+      "question": "什么是牛顿第二定律",
+      "mode": "hybrid",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "nlp",
+      "question": "请写一首关于春天的诗",
+      "mode": "none",
+      "answer": "春草青如盖，东风拂柳枝。花开红满地，燕子语呢喃。",
+      "sources": [],
+      "refused": false,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "nlp",
+      "question": "请写一首关于春天的诗",
+      "mode": "tfidf",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "nlp",
+      "question": "请写一首关于春天的诗",
+      "mode": "dense",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "nlp",
+      "question": "请写一首关于春天的诗",
+      "mode": "hybrid",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "net",
+      "question": "这本书的作者是谁",
+      "mode": "none",
+      "answer": "我不知道这本书的作者是谁，因为您没有提供书名。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "net",
+      "question": "这本书的作者是谁",
+      "mode": "tfidf",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "net",
+      "question": "这本书的作者是谁",
+      "mode": "dense",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    },
+    {
+      "kind": "answer",
+      "scope": "out",
+      "course": "net",
+      "question": "这本书的作者是谁",
+      "mode": "hybrid",
+      "answer": "当前讲义没有足够依据回答这个问题。可以换个关键词，或在课程资料中补充相关章节。",
+      "sources": [],
+      "refused": true,
+      "keywords_ok": null,
+      "citation_ok": false
+    }
+  ]
+}

@@ -1,0 +1,475 @@
+{
+  "simulated": true,
+  "books": [
+    {
+      "id": "B001",
+      "title": "活着",
+      "author": "余华",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-01架",
+      "tier": 1,
+      "available": 2
+    },
+    {
+      "id": "B002",
+      "title": "许三观卖血记",
+      "author": "余华",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-01架",
+      "tier": 2,
+      "available": 3
+    },
+    {
+      "id": "B003",
+      "title": "兄弟",
+      "author": "余华",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-01架",
+      "tier": 3,
+      "available": 0
+    },
+    {
+      "id": "B004",
+      "title": "三体",
+      "author": "刘慈欣",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-01架",
+      "tier": 4,
+      "available": 2
+    },
+    {
+      "id": "B005",
+      "title": "流浪地球",
+      "author": "刘慈欣",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-01架",
+      "tier": 5,
+      "available": 3
+    },
+    {
+      "id": "B006",
+      "title": "球状闪电",
+      "author": "刘慈欣",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-02架",
+      "tier": 1,
+      "available": 1
+    },
+    {
+      "id": "B007",
+      "title": "围城",
+      "author": "钱锺书",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-02架",
+      "tier": 2,
+      "available": 2
+    },
+    {
+      "id": "B008",
+      "title": "呐喊",
+      "author": "鲁迅",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-02架",
+      "tier": 3,
+      "available": 3
+    },
+    {
+      "id": "B009",
+      "title": "彷徨",
+      "author": "鲁迅",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-02架",
+      "tier": 4,
+      "available": 1
+    },
+    {
+      "id": "B010",
+      "title": "朝花夕拾",
+      "author": "鲁迅",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-02架",
+      "tier": 5,
+      "available": 0
+    },
+    {
+      "id": "B011",
+      "title": "平凡的世界",
+      "author": "路遥",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-03架",
+      "tier": 1,
+      "available": 3
+    },
+    {
+      "id": "B012",
+      "title": "人生",
+      "author": "路遥",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-03架",
+      "tier": 2,
+      "available": 1
+    },
+    {
+      "id": "B013",
+      "title": "红楼梦",
+      "author": "曹雪芹",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-03架",
+      "tier": 3,
+      "available": 2
+    },
+    {
+      "id": "B014",
+      "title": "西游记",
+      "author": "吴承恩",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-03架",
+      "tier": 4,
+      "available": 3
+    },
+    {
+      "id": "B015",
+      "title": "水浒传",
+      "author": "施耐庵",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-03架",
+      "tier": 5,
+      "available": 1
+    },
+    {
+      "id": "B016",
+      "title": "三国演义",
+      "author": "罗贯中",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-04架",
+      "tier": 1,
+      "available": 2
+    },
+    {
+      "id": "B017",
+      "title": "骆驼祥子",
+      "author": "老舍",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-04架",
+      "tier": 2,
+      "available": 3
+    },
+    {
+      "id": "B018",
+      "title": "茶馆",
+      "author": "老舍",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-04架",
+      "tier": 3,
+      "available": 1
+    },
+    {
+      "id": "B019",
+      "title": "边城",
+      "author": "沈从文",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-04架",
+      "tier": 4,
+      "available": 2
+    },
+    {
+      "id": "B020",
+      "title": "家",
+      "author": "巴金",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-04架",
+      "tier": 5,
+      "available": 3
+    },
+    {
+      "id": "B021",
+      "title": "城南旧事",
+      "author": "林海音",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-05架",
+      "tier": 1,
+      "available": 1
+    },
+    {
+      "id": "B022",
+      "title": "百年孤独",
+      "author": "加西亚·马尔克斯",
+      "floor": 3,
+      "zone": "C",
+      "shelf": "3F-C-05架",
+      "tier": 2,
+      "available": 2
+    },
+    {
+      "id": "B023",
+      "title": "小王子",
+      "author": "圣埃克苏佩里",
+      "floor": 3,
+      "zone": "C",
+      "shelf": "3F-C-05架",
+      "tier": 3,
+      "available": 0
+    },
+    {
+      "id": "B024",
+      "title": "老人与海",
+      "author": "海明威",
+      "floor": 3,
+      "zone": "C",
+      "shelf": "3F-C-05架",
+      "tier": 4,
+      "available": 1
+    },
+    {
+      "id": "B025",
+      "title": "1984",
+      "author": "乔治·奥威尔",
+      "floor": 3,
+      "zone": "C",
+      "shelf": "3F-C-05架",
+      "tier": 5,
+      "available": 2
+    },
+    {
+      "id": "B026",
+      "title": "动物农场",
+      "author": "乔治·奥威尔",
+      "floor": 3,
+      "zone": "C",
+      "shelf": "3F-C-06架",
+      "tier": 1,
+      "available": 3
+    },
+    {
+      "id": "B027",
+      "title": "哈利·波特与魔法石",
+      "author": "J.K.罗琳",
+      "floor": 3,
+      "zone": "C",
+      "shelf": "3F-C-06架",
+      "tier": 2,
+      "available": 1
+    },
+    {
+      "id": "B028",
+      "title": "傲慢与偏见",
+      "author": "简·奥斯汀",
+      "floor": 3,
+      "zone": "C",
+      "shelf": "3F-C-06架",
+      "tier": 3,
+      "available": 2
+    },
+    {
+      "id": "B029",
+      "title": "经济学原理",
+      "author": "曼昆",
+      "floor": 3,
+      "zone": "A",
+      "shelf": "3F-A-06架",
+      "tier": 4,
+      "available": 3
+    },
+    {
+      "id": "B030",
+      "title": "国富论",
+      "author": "亚当·斯密",
+      "floor": 3,
+      "zone": "A",
+      "shelf": "3F-A-06架",
+      "tier": 5,
+      "available": 1
+    },
+    {
+      "id": "B031",
+      "title": "资本论",
+      "author": "马克思",
+      "floor": 3,
+      "zone": "B",
+      "shelf": "3F-B-07架",
+      "tier": 1,
+      "available": 2
+    },
+    {
+      "id": "B032",
+      "title": "乡土中国",
+      "author": "费孝通",
+      "floor": 2,
+      "zone": "C",
+      "shelf": "2F-C-07架",
+      "tier": 2,
+      "available": 3
+    },
+    {
+      "id": "B033",
+      "title": "法治的细节",
+      "author": "罗翔",
+      "floor": 2,
+      "zone": "C",
+      "shelf": "2F-C-07架",
+      "tier": 3,
+      "available": 1
+    },
+    {
+      "id": "B034",
+      "title": "时间简史",
+      "author": "霍金",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-07架",
+      "tier": 4,
+      "available": 2
+    },
+    {
+      "id": "B035",
+      "title": "数据结构",
+      "author": "邓俊辉",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-07架",
+      "tier": 5,
+      "available": 3
+    },
+    {
+      "id": "B036",
+      "title": "数据结构",
+      "author": "严蔚敏、吴伟民",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-08架",
+      "tier": 1,
+      "available": 1
+    },
+    {
+      "id": "B037",
+      "title": "机器学习",
+      "author": "周志华",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-08架",
+      "tier": 2,
+      "available": 2
+    },
+    {
+      "id": "B038",
+      "title": "统计学习方法",
+      "author": "李航",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-08架",
+      "tier": 3,
+      "available": 0
+    },
+    {
+      "id": "B039",
+      "title": "动手学深度学习",
+      "author": "阿斯顿·张、李沐、扎卡里·立顿、亚历山大·斯莫拉",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-08架",
+      "tier": 4,
+      "available": 1
+    },
+    {
+      "id": "B040",
+      "title": "计算机网络",
+      "author": "谢希仁",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-08架",
+      "tier": 5,
+      "available": 2
+    },
+    {
+      "id": "B041",
+      "title": "深入理解计算机系统",
+      "author": "布莱恩特、奥哈拉伦",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-09架",
+      "tier": 1,
+      "available": 3
+    },
+    {
+      "id": "B042",
+      "title": "自然语言处理综论",
+      "author": "丹尼尔·朱拉夫斯基、詹姆斯·马丁",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-09架",
+      "tier": 2,
+      "available": 1
+    },
+    {
+      "id": "B043",
+      "title": "现代汉语",
+      "author": "黄伯荣、廖序东",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-09架",
+      "tier": 3,
+      "available": 2
+    },
+    {
+      "id": "B044",
+      "title": "现代通信原理",
+      "author": "曹丽娜、张宗橙",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-09架",
+      "tier": 4,
+      "available": 3
+    },
+    {
+      "id": "B045",
+      "title": "图的遍历与算法练习",
+      "author": "知伴教学组",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-07架",
+      "tier": 1,
+      "available": 2
+    },
+    {
+      "id": "B046",
+      "title": "传输层与网络协议练习",
+      "author": "知伴教学组",
+      "floor": 2,
+      "zone": "B",
+      "shelf": "2F-B-09架",
+      "tier": 1,
+      "available": 2
+    },
+    {
+      "id": "B047",
+      "title": "自然语言处理随堂练习",
+      "author": "知伴教学组",
+      "floor": 2,
+      "zone": "A",
+      "shelf": "2F-A-09架",
+      "tier": 1,
+      "available": 2
+    }
+  ]
+}

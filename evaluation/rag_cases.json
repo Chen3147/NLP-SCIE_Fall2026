@@ -1,0 +1,31 @@
+{
+  "in_scope": [
+    {"course": "ds", "question": "BFS 和 DFS 有什么区别", "section": "1 图的遍历", "keywords": ["广度", "队列", "最短"], "answer": true},
+    {"course": "ds", "question": "拓扑排序怎么判断有环", "section": "2 拓扑排序", "keywords": ["入度", "环"], "answer": true},
+    {"course": "ds", "question": "栈和队列的区别", "section": "3 栈和队列", "keywords": ["先进先出", "后进先出", "队列"], "answer": true},
+    {"course": "ds", "question": "二叉搜索树的中序遍历", "section": "4 二叉树遍历", "keywords": ["中序", "递增"], "answer": true},
+    {"course": "ds", "question": "先进先出用什么结构", "section": "3 栈和队列", "keywords": ["队列"]},
+    {"course": "ds", "question": "找无权图最短路径用什么搜索", "section": "1 图的遍历", "keywords": ["广度"]},
+    {"course": "ds", "question": "怎么判断有向图里有没有环", "section": "2 拓扑排序", "keywords": ["入度", "环"]},
+    {"course": "net", "question": "TCP 三次握手的第三次在做什么", "section": "1 TCP 三次握手", "keywords": ["ACK", "序号", "确认"], "answer": true},
+    {"course": "net", "question": "流量控制和拥塞控制的区别", "section": "2 拥塞控制", "keywords": ["接收方", "网络", "rwnd", "cwnd"], "answer": true},
+    {"course": "net", "question": "/24 子网有多少个可用主机地址", "section": "3 IP 地址", "keywords": ["254", "32", "8"]},
+    {"course": "net", "question": "DNS 缓存和 TTL", "section": "4 DNS 域名解析", "keywords": ["TTL", "缓存"]},
+    {"course": "net", "question": "接收方缓冲区不够时用哪个窗口通知发送方", "section": "2 拥塞控制", "keywords": ["rwnd", "接收窗口"]},
+    {"course": "net", "question": "把域名变成 IP 地址查什么记录", "section": "4 DNS 域名解析", "keywords": ["A 记录", "AAAA", "域名"]},
+    {"course": "nlp", "question": "自注意力里的 Q K V 怎么算", "section": "3 自注意力", "keywords": ["Q", "K", "V", "softmax"], "answer": true},
+    {"course": "nlp", "question": "RAG 的 top-k 太大会怎样", "section": "5 检索增强生成", "keywords": ["Top-k", "无关", "证据"], "answer": true},
+    {"course": "nlp", "question": "精确率和召回率怎么算", "section": "7 准确率", "keywords": ["精确率", "召回率", "F1"]},
+    {"course": "nlp", "question": "位置编码为什么需要", "section": "4 Transformer", "keywords": ["位置编码", "词序"], "answer": true},
+    {"course": "nlp", "question": "词嵌入和上下文表示", "section": "2 词嵌入", "keywords": ["向量", "上下文"]},
+    {"course": "nlp", "question": "模型怎么知道词语的先后顺序", "section": "4 Transformer", "keywords": ["位置编码", "词序"]},
+    {"course": "nlp", "question": "回答时引用资料的思路叫什么", "section": "5 检索增强生成", "keywords": ["检索", "引用", "证据"]},
+    {"course": "nlp", "question": "两个意思相同的句子用词不同，为什么关键词检索会漏", "section": "6 TF-IDF", "keywords": ["稀疏", "同义", "漏"]}
+  ],
+  "out_of_scope": [
+    {"course": "nlp", "question": "谁提出了 Transformer"},
+    {"course": "ds", "question": "什么是牛顿第二定律"},
+    {"course": "nlp", "question": "请写一首关于春天的诗"},
+    {"course": "net", "question": "这本书的作者是谁"}
+  ]
+}

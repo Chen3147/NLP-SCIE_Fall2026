@@ -1,0 +1,26 @@
+{
+  "name": "图书馆",
+  "floors": [
+    {"floor": 1, "name": "学习与研讨", "capacity": 80, "zones": [
+      {"code": "A", "name": "学习大厅", "capacity": 60, "columns": 12},
+      {"code": "B", "name": "研讨区", "capacity": 20, "columns": 10}
+    ]},
+    {"floor": 2, "name": "综合阅览", "capacity": 454, "zones": [
+      {"code": "A", "name": "自然科学阅览区", "capacity": 160, "columns": 16},
+      {"code": "B", "name": "综合类阅览区", "capacity": 154, "columns": 14},
+      {"code": "C", "name": "政治法律阅览区", "capacity": 140, "columns": 14}
+    ]},
+    {"floor": 3, "name": "经济与外文阅览", "capacity": 661, "zones": [
+      {"code": "A", "name": "经济类阅览一区", "capacity": 236, "columns": 17},
+      {"code": "B", "name": "经济类阅览二区", "capacity": 225, "columns": 15},
+      {"code": "C", "name": "外文阅览区", "capacity": 200, "columns": 16}
+    ]},
+    {"floor": 4, "name": "自修与报刊阅览", "capacity": 564, "zones": [
+      {"code": "A", "name": "自修区", "capacity": 404, "columns": 20},
+      {"code": "B", "name": "报刊阅览区", "capacity": 160, "columns": 16}
+    ]},
+    {"floor": 5, "name": "研修", "capacity": 50, "zones": [
+      {"code": "A", "name": "研修区", "capacity": 50, "columns": 10}
+    ]}
+  ]
+}

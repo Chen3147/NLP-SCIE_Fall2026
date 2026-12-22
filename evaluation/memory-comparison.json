@@ -1,0 +1,268 @@
+{
+  "course": "数据结构",
+  "student": "20260001",
+  "topics": [
+    "图的遍历",
+    "拓扑排序",
+    "栈和队列",
+    "二叉树"
+  ],
+  "patterns": {
+    "图的遍历": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true
+    ],
+    "拓扑排序": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "栈和队列": [
+      true,
+      true,
+      true
+    ],
+    "二叉树": [
+      true,
+      true,
+      true
+    ]
+  },
+  "memory": {
+    "mode": "memory",
+    "steps": [
+      {
+        "topic": "图的遍历",
+        "correct": false,
+        "weak_after": [
+          "图的遍历"
+        ]
+      },
+      {
+        "topic": "图的遍历",
+        "correct": false,
+        "weak_after": [
+          "图的遍历"
+        ]
+      },
+      {
+        "topic": "图的遍历",
+        "correct": false,
+        "weak_after": [
+          "图的遍历"
+        ]
+      },
+      {
+        "topic": "图的遍历",
+        "correct": false,
+        "weak_after": [
+          "图的遍历"
+        ]
+      },
+      {
+        "topic": "图的遍历",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": false,
+        "weak_after": [
+          "拓扑排序"
+        ]
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "二叉树",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "二叉树",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "图的遍历",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "二叉树",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": true,
+        "weak_after": []
+      },
+      {
+        "topic": "图的遍历",
+        "correct": true,
+        "weak_after": []
+      }
+    ],
+    "total": 17,
+    "mastered_at": {
+      "栈和队列": 14,
+      "二叉树": 15,
+      "拓扑排序": 16,
+      "图的遍历": 17
+    },
+    "topic_attempts": {
+      "图的遍历": 7,
+      "拓扑排序": 4,
+      "栈和队列": 3,
+      "二叉树": 3
+    }
+  },
+  "no_memory": {
+    "mode": "no_memory",
+    "steps": [
+      {
+        "topic": "图的遍历",
+        "correct": false
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": false
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true
+      },
+      {
+        "topic": "二叉树",
+        "correct": true
+      },
+      {
+        "topic": "图的遍历",
+        "correct": false
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": true
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true
+      },
+      {
+        "topic": "二叉树",
+        "correct": true
+      },
+      {
+        "topic": "图的遍历",
+        "correct": false
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": true
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true
+      },
+      {
+        "topic": "二叉树",
+        "correct": true
+      },
+      {
+        "topic": "图的遍历",
+        "correct": false
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": true
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true
+      },
+      {
+        "topic": "二叉树",
+        "correct": true
+      },
+      {
+        "topic": "图的遍历",
+        "correct": true
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": true
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true
+      },
+      {
+        "topic": "二叉树",
+        "correct": true
+      },
+      {
+        "topic": "图的遍历",
+        "correct": true
+      },
+      {
+        "topic": "拓扑排序",
+        "correct": true
+      },
+      {
+        "topic": "栈和队列",
+        "correct": true
+      },
+      {
+        "topic": "二叉树",
+        "correct": true
+      },
+      {
+        "topic": "图的遍历",
+        "correct": true
+      }
+    ],
+    "total": 25,
+    "mastered_at": {
+      "栈和队列": 11,
+      "二叉树": 12,
+      "拓扑排序": 14,
+      "图的遍历": 25
+    },
+    "topic_attempts": {
+      "图的遍历": 7,
+      "拓扑排序": 6,
+      "栈和队列": 6,
+      "二叉树": 6
+    }
+  }
+}

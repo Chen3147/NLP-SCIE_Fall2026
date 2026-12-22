@@ -1,0 +1,64 @@
+知伴 CampusStudy | 第九组 | Git 仓库部署指南
+
+一、准备环境
+
+在含 README.md、requirements.txt 和 web_server.py 的仓库根目录操作。
+Windows x64 上使用 CPython 3.14.6 和 pip 验证。首次安装依赖需要联网。
+仓库内已含模拟馆藏、座位布局、选课、三门课的讲义、练习题和测试数据。
+无需 API Key、学校账号或外部数据库。建议在可写目录中使用新虚拟环境。
+
+二、先运行无模型模式
+
+Windows 可在 PowerShell 中运行 .\Start-Windows.cmd --offline 。脚本会创建
+.venv、安装缺少的依赖并打开浏览器。也可手动依次执行下列命令。
+
+  python -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  .\.venv\Scripts\python.exe -m pip check
+  .\.venv\Scripts\python.exe -X utf8 web_server.py --offline --port 8878
+
+macOS 或 Linux 参考命令如下。
+
+  python3 -m venv .venv
+  .venv/bin/python -m pip install -r requirements.txt
+  .venv/bin/python -m pip check
+  .venv/bin/python -X utf8 web_server.py --offline --port 8878
+
+访问 http://127.0.0.1:8878/ 并保持终端开启。端口冲突可改为 --port 8890，
+再访问 http://127.0.0.1:8890/ 。按 Ctrl+C 停止服务。关闭浏览器不会停止服务。
+
+三、验证一次自习
+
+选择林晓和数据结构，输入“帮我安排两小时的数据结构自习，我想坐在离辅导书最近的地方”。
+检查教材、辅导书位置和建议座位。确认选座并按提示模拟入馆，或选择仅在线自习。
+询问“为什么 BFS 可以求最短路径？”，核对课程讲义出处，做一道题并结束自习。
+在学习档案里检查记录。选座后需要另行退座或验证离馆。
+无模型模式使用本地规则和 TF-IDF 摘录。要观察模型自主调用工具，请执行下一步。
+
+四、启用本地模型
+
+从 https://ollama.com/download 安装并启动 Ollama，执行以下命令。
+Windows 也可双击 Enable-AI-Windows.cmd 下载模型。
+
+  ollama pull qwen3.5:2b-q4_K_M
+  ollama pull bge-m3
+  ollama list
+
+确认两者出现在列表中。停止上面的离线服务，运行下列命令或双击 Start-Windows.cmd。
+
+  .\.venv\Scripts\python.exe -X utf8 web_server.py --browser
+
+macOS 或 Linux 将解释器替换为 .venv/bin/python。服务访问本机 11434 端口。
+选择模拟学生后，连续询问“三楼有座位吗”和“那二楼呢”，打开“查看轨迹”核对两轮
+对话及调用参数。如果显示本地规则，请检查 Ollama 是否运行、模型名称是否匹配、
+启动命令是否仍带 --offline。向量模型不可用时会回退到 TF-IDF。
+
+五、数据与复测
+
+服务仅监听本机。模拟入馆与座位状态在服务重启时重置。学习档案保存在 user-data/
+下的 SQLite 文件中。用 --data 指定空目录可独立演示，避免覆盖原有学习档案。
+请勿输入真实学生信息。仓库不含个人数据库、模型权重或虚拟环境。
+
+README.md 列出自动化测试、模型复测命令和预期现象。
+docs/Agent课题验收.md 介绍多轮追问、可用工具与失败场景。
+docs/知伴项目介绍.md 配有自习流程截图。图书馆使用说明.md 介绍馆务操作。

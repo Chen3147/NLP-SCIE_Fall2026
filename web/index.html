@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知伴 · 自习室</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="brand">
+        <div class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6Q10 4 16 9Q22 4 29 6V25Q22 23 16 27Q10 23 3 25Z M16 9V27"/><path d="M7 12l5 1.5M7 17l5 1.5M20 13.5l5-1.5M20 18.5l5-1.5"/></svg></div>
+        <div>
+          <h1>知伴</h1>
+          <p>CampusStudy</p>
+        </div>
+      </div>
+      <div class="nav">
+        <button class="button primary" id="catalog-open" type="button">查找图书</button>
+        <a class="button secondary" target="_blank" rel="noopener" href="/library/" id="map">座位图与人流 ↗</a>
+        <button class="button secondary" id="course-open">课程讲义</button>
+        <button class="button secondary" id="progress">学习档案</button>
+        <div class="model"><span class="status-dot"></span><span id="model">检查模型中…</span></div>
+      </div>
+    </header>
+
+    <details class="sim"><summary>模拟时钟 · 11 月 1 日</summary><section class="controls" aria-label="模拟时间">
+      <div class="times" aria-label="跳转到典型时刻">
+          <button type="button" data-minute="600">10:00 <span>上午</span></button>
+          <button type="button" data-minute="720">12:00 <span>午餐</span></button>
+          <button type="button" data-minute="840">14:00 <span>午后</span></button>
+          <button type="button" data-minute="960">16:00 <span>自习高峰</span></button>
+          <button type="button" data-minute="1080">18:00 <span>晚餐</span></button>
+      </div>
+      <div class="live">
+        <strong id="clock">--:--</strong>
+        <span id="summary" role="status">正在同步座位…</span>
+        <button id="play" class="button secondary" type="button" disabled>播放</button>
+      </div>
+    </section></details>
+
+    <section class="visitor" aria-label="模拟学生通行">
+      <div class="identity">
+        <span class="avatar" id="avatar" aria-hidden="true">学</span>
+        <div><label for="student">模拟学生</label><select id="student" aria-label="切换模拟学生"></select></div>
+        <span id="presence" class="tag">未入馆</span>
+      </div>
+      <div class="clockline"><span id="time-info"></span><span id="vacancies"></span></div><div id="seat-state">刷脸入馆后可选座，离馆自动退座</div>
+      <div class="actions">
+        <button class="button secondary" id="record" hidden>我的记录</button>
+        <button class="button primary" id="gate" disabled>刷脸入馆</button>
+      </div>
+    </section>
+    <div role="status" id="gate-message" hidden></div>
+    <dialog id="pass" aria-labelledby="pass-title">
+      <form id="verify">
+        <div class="pass-top"><h2 id="pass-title">刷脸入馆</h2><button type="button" class="button secondary" id="dismiss" aria-label="关闭">×</button></div>
+        <p id="pass-note"></p>
+        <div id="pass-body">
+          <label for="credential" id="credential-label">模拟识别结果</label>
+          <select id="credential"></select>
+          <div id="arrival">
+            <details><summary id="party-count">同行刷脸 · 仅本人</summary><div id="party"></div></details>
+            <label for="preference">入馆时分座</label>
+            <input id="preference" placeholder="如二楼靠窗，留空仅入馆" maxlength="500" autocomplete="off">
+          </div>
+          <div id="departure">
+            <label for="method">离馆验证方式</label>
+            <select id="method"><option value="face">刷脸</option><option value="card">刷学生证</option></select>
+          </div>
+          <p id="verify-error" role="alert"></p>
+          <button type="submit" id="verify-button" class="button primary">模拟刷脸入馆</button>
+        </div>
+        <ol id="history" hidden></ol>
+        <small>课程模拟 · 仅使用虚构身份，不读取摄像头或实体卡片</small>
+      </form>
+    </dialog>
+    <dialog id="catalog" aria-labelledby="catalog-title">
+      <form id="book-form">
+        <div class="pass-top"><h2 id="catalog-title">查找图书</h2><button type="button" class="button secondary" id="catalog-close" aria-label="关闭">×</button></div>
+        <p id="catalog-notice">模拟馆藏 · 可按书名、作者检索</p>
+        <label for="book-title">书名</label>
+        <input id="book-title" placeholder="输入书名，如数据结构" maxlength="100" autocomplete="off">
+        <label for="book-author">作者（选填）</label>
+        <input id="book-author" placeholder="同名书可填写作者区分" maxlength="100" autocomplete="off">
+        <div id="book-options" aria-label="匹配书目"></div>
+        <div class="actions">
+          <button class="button primary" value="pickup">查询取书位置</button>
+          <button class="button secondary" value="return">查询归还点</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="course" aria-labelledby="course-title">
+      <div class="pass-top"><h2 id="course-title">课程讲义</h2><button class="button secondary" id="course-close" aria-label="关闭讲义">×</button></div>
+      <p class="course-hint">问答只引用这里的资料。自编示例用于演示，与模拟馆藏分开。</p>
+      <div id="chapters"></div>
+    </dialog>
+    <dialog id="archive">
+      <div class="pass-top"><h2>学习档案</h2><button class="button secondary" onclick="this.closest('dialog').close()">关闭</button></div>
+      <div id="records"></div>
+    </dialog>
+    <div class="workspace">
+      <section class="panel chat" aria-labelledby="chat-title">
+        <header class="panel-head">
+          <h2 id="chat-title"><span class="spark">✦</span> 自习助手</h2>
+          <button id="show-trace" class="button secondary compact">Agent 执行轨迹</button>
+        </header>
+        <div id="messages" class="messages" role="log" aria-label="对话记录">
+          <div class="welcome">
+            <div class="greeting">
+              <svg class="art" aria-hidden="true" viewBox="0 0 210 146" fill="none">
+                <circle cx="125" cy="75" r="64" fill="#d8ebdf"/>
+                <path d="M37 124H200" stroke="#89b5a7" stroke-width="3" stroke-linecap="round"/>
+                <path d="M133 118H171L147 68L180 31L148 22" stroke="#204b47" stroke-width="5" stroke-linejoin="round"/>
+                <circle cx="148" cy="68" r="5" fill="#efad51"/>
+                <path d="M148 13Q119 6 112 36L154 53Q167 32 148 13" fill="#217264"/>
+                <path d="M119 39A11 11 0 0 0 140 47" fill="#ffbe61"/>
+                <path d="M116 39L72 86H132L139 48Z" fill="#fff4bd" opacity=".72"/>
+                <path d="M128 89H56Q42 89 42 105Q42 119 56 119H128" stroke="#295c55" stroke-width="6"/>
+                <path d="M128 92H57Q46 92 46 105Q46 116 56 116H128" fill="#fcfcf4"/>
+                <path d="M58 102H115M61 108H120" stroke="#c9d3bf" stroke-width="2"/>
+                <path d="M52 69H112Q123 69 123 78Q123 87 112 87H52Z" fill="#e5a34b"/>
+                <path d="M57 73H111Q119 73 119 78Q119 83 111 83H57Z" fill="#fff7de"/>
+                <path d="M77 73V96L83 91L89 96V73Z" fill="#d77051"/>
+                <path d="M61 50V32M52 41H70M186 79V67M180 73H192" stroke="#60a695" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <h3 id="greet">今天想学什么？</h3>
+              <p id="tip">正在读取选课和上次自习记录…</p>
+            </div>
+            <h4>从这里开始</h4>
+            <div id="quick-start" class="examples"></div>
+            <h4>图书馆服务</h4>
+            <div class="examples">
+              <button type="button">三楼有座吗</button>
+              <button type="button">3楼饮水机在哪</button>
+              <button type="button">《活着》余华</button>
+              <button type="button">二楼靠窗</button>
+            </div>
+          </div>
+        </div>
+        <div id="shortcuts"></div>
+        <form id="composer">
+          <label for="question" class="sr-only">问题</label>
+          <textarea id="question" placeholder="想学什么、坐在哪儿，或问我一个课程问题…" rows="2" maxlength="1000" required></textarea>
+          <button class="button primary" type="submit">发送 ↑</button>
+        </form>
+      </section>
+      <aside class="panel context" aria-label="我的自习">
+        <header class="panel-head"><h2 id="session-label">我的课程</h2><span id="major" class="tag"></span></header>
+        <div class="context-body">
+          <label for="my-course" class="sr-only">当前课程</label>
+          <select id="my-course" aria-label="当前课程"></select>
+          <div id="focus"></div>
+          <div class="divider"></div>
+          <h3>本课用书 <small>模拟馆藏</small></h3>
+          <div id="shelves"></div>
+        </div>
+      </aside>
+    </div>
+    <dialog class="trace" id="trace" aria-labelledby="trace-title">
+        <header class="panel-head">
+          <h2 id="trace-title">Agent 执行轨迹</h2>
+          <span id="run-status" class="tag" role="status">等待运行</span>
+          <button class="button secondary" onclick="this.closest('dialog').close()">关闭</button>
+        </header>
+        <div class="loop" aria-label="模型决策、执行工具、结果回传">
+          <span data-stage="model">选择工具</span><i aria-hidden="true">→</i>
+          <span data-stage="tool">执行工具</span><i aria-hidden="true">→</i>
+          <span data-stage="observation">回传结果</span><i aria-hidden="true">↶</i>
+        </div>
+        <div id="trace-body" class="trace-body">
+          <p id="run-meta" class="run-meta" hidden></p>
+          <p id="empty-trace" class="empty-trace">发送问题或生成自习计划后，可查看工具、参数和返回结果。</p>
+          <ol id="steps" class="steps" aria-label="执行轮次"></ol>
+        </div>
+    </dialog>
+  </main>
+</body>
+</html>

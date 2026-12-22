@@ -1,0 +1,211 @@
+{
+  "memory": {
+    "prompt": "安排数据结构自习",
+    "fixed_utc": "2026-12-21T01:00:00+00:00",
+    "fresh_after_restart": "图的遍历",
+    "weak_topic_seeded": "拓扑排序",
+    "with_history_after_restart": "拓扑排序",
+    "after_correcting_and_restarting": "图的遍历",
+    "pass": true
+  },
+  "model": "qwen3.5:2b-q4_K_M",
+  "live": [
+    {
+      "simulated_timeout": false,
+      "question": "图书馆三楼还有几个空位？",
+      "raw_model_calls": [
+        {
+          "name": "get_library_status",
+          "arguments": "{\"floor\":3}"
+        }
+      ],
+      "events": [
+        {
+          "type": "run",
+          "model": "qwen3.5:2b-q4_K_M",
+          "domain": "图书馆",
+          "intent": "馆务",
+          "intent_source": "model",
+          "followup": false,
+          "offer_reply": "无提议",
+          "seed": 20261101,
+          "date": "2026-11-01",
+          "time": "10:00",
+          "limit": 7
+        },
+        {
+          "type": "step",
+          "step": 1,
+          "choices": [
+            "get_library_status",
+            "find_seat_options",
+            "get_my_seats",
+            "locate_facility",
+            "search_catalog"
+          ],
+          "mode": "open"
+        },
+        {
+          "type": "call",
+          "step": 1,
+          "id": "call_80k8ueev",
+          "name": "get_library_status",
+          "arguments": {
+            "floor": 3
+          }
+        },
+        {
+          "type": "result",
+          "step": 1,
+          "id": "call_80k8ueev",
+          "value": {
+            "time": "10:00",
+            "closed": false,
+            "floor_count": 5,
+            "floors": [
+              {
+                "floor": 3,
+                "name": "经济与外文阅览",
+                "capacity": 661,
+                "available": 317,
+                "occupied": 344,
+                "assigned": 0,
+                "zones": [
+                  {
+                    "code": "A",
+                    "name": "经济类阅览一区",
+                    "capacity": 236,
+                    "available": 114,
+                    "occupied": 122,
+                    "assigned": 0
+                  },
+                  {
+                    "code": "B",
+                    "name": "经济类阅览二区",
+                    "capacity": 225,
+                    "available": 99,
+                    "occupied": 126,
+                    "assigned": 0
+                  },
+                  {
+                    "code": "C",
+                    "name": "外文阅览区",
+                    "capacity": 200,
+                    "available": 104,
+                    "occupied": 96,
+                    "assigned": 0
+                  }
+                ]
+              }
+            ]
+          },
+          "final": false
+        },
+        {
+          "type": "step",
+          "step": 2,
+          "choices": [
+            "final_answer"
+          ],
+          "mode": "workflow"
+        },
+        {
+          "type": "text_final",
+          "step": 2,
+          "value": "图书馆三楼还有317个空位。"
+        },
+        {
+          "type": "done",
+          "answer": "图书馆三楼还有317个空位。",
+          "limited": false,
+          "enter": false
+        }
+      ],
+      "answer": "图书馆三楼还有317个空位。",
+      "expected_available": 317,
+      "pass": true
+    },
+    {
+      "simulated_timeout": true,
+      "question": "图书馆三楼还有几个空位？",
+      "raw_model_calls": [
+        {
+          "name": "get_library_status",
+          "arguments": "{\"floor\":3}"
+        },
+        {
+          "name": "get_library_status",
+          "arguments": "{\"floor\":\"3\"}"
+        }
+      ],
+      "events": [
+        {
+          "type": "run",
+          "model": "qwen3.5:2b-q4_K_M",
+          "domain": "图书馆",
+          "intent": "馆务",
+          "intent_source": "model",
+          "followup": false,
+          "offer_reply": "无提议",
+          "seed": 20261101,
+          "date": "2026-11-01",
+          "time": "10:00",
+          "limit": 7
+        },
+        {
+          "type": "step",
+          "step": 1,
+          "choices": [
+            "get_library_status",
+            "find_seat_options",
+            "get_my_seats",
+            "locate_facility",
+            "search_catalog"
+          ],
+          "mode": "open"
+        },
+        {
+          "type": "call",
+          "step": 1,
+          "id": "call_xfomnb0m",
+          "name": "get_library_status",
+          "arguments": {
+            "floor": 3
+          }
+        },
+        {
+          "type": "result",
+          "step": 1,
+          "id": "call_xfomnb0m",
+          "value": {
+            "error": "timeout",
+            "message": "查询超时，暂时无法确认，请稍后重试。"
+          },
+          "final": false
+        },
+        {
+          "type": "step",
+          "step": 2,
+          "choices": [
+            "final_answer"
+          ],
+          "mode": "workflow"
+        },
+        {
+          "type": "text_final",
+          "step": 2,
+          "value": "查询超时，暂时无法确认，请稍后重试。"
+        },
+        {
+          "type": "done",
+          "answer": "查询超时，暂时无法确认，请稍后重试。",
+          "limited": false,
+          "enter": false
+        }
+      ],
+      "answer": "查询超时，暂时无法确认，请稍后重试。",
+      "expected_available": null,
+      "pass": true
+    }
+  ]
+}

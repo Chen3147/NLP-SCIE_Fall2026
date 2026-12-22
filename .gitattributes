@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.png binary
+# The frozen holdout checksum covers the exact bytes, including line endings.
+evaluation/holdout.json -text

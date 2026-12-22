@@ -1,0 +1,4 @@
+smolagents==1.26.0
+openai==3.66.0
+pypinyin==0.55.0
+pypdf>=5,<8

@@ -1,0 +1,26 @@
+{
+  "floors": [
+    {
+      "floor": 1, "capacity": 100, "typical_available": 28, "variation": 12,
+      "zones": [
+        {"code": "A", "name": "综合阅览区", "rows": 5, "columns": 10},
+        {"code": "B", "name": "自习区", "rows": 5, "columns": 10}
+      ]
+    },
+    {
+      "floor": 2, "capacity": 120, "typical_available": 21, "variation": 15,
+      "zones": [
+        {"code": "A", "name": "自然科学阅览区", "rows": 6, "columns": 10},
+        {"code": "B", "name": "静音自习区", "rows": 6, "columns": 10}
+      ]
+    },
+    {
+      "floor": 3, "capacity": 80, "typical_available": 12, "variation": 14,
+      "zones": [
+        {"code": "A", "name": "靠窗阅览区", "rows": 4, "columns": 10},
+        {"code": "B", "name": "深度自习区", "rows": 4, "columns": 10}
+      ]
+    }
+  ],
+  "demo_floor_3": {"available": 12, "full": 0}
+}

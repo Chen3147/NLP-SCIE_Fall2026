@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图书馆人流模拟器</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="date" id="date">2026.11.01 <span>周日</span></p>
+        <h1>图书馆人流模拟器</h1>
+        <a id="chat" href="/" hidden>打开图书馆助手 ↗</a>
+      </div>
+      <div class="clock">
+        <span id="phase">早间入馆</span>
+        <strong id="time">08:00</strong>
+      </div>
+    </header>
+
+    <section class="playback" aria-label="模拟时间控制">
+      <div class="transport">
+        <button id="play" class="primary" type="button" disabled>播放</button>
+        <button id="step" type="button" disabled>前进 5 分钟</button>
+        <button id="reset" type="button" disabled>重置全天</button>
+        <div id="times">
+          <button type="button" data-minute="600">10:00 <span>上午</span></button>
+          <button type="button" data-minute="720">12:00 <span>午餐</span></button>
+          <button type="button" data-minute="840">14:00 <span>午后</span></button>
+          <button type="button" data-minute="960">16:00 <span>自习高峰</span></button>
+          <button type="button" data-minute="1080">18:00 <span>晚餐</span></button>
+        </div>
+        <label for="speed">速度</label>
+        <select id="speed" disabled><option value="1">1×</option><option value="4">4×</option><option value="12">12×</option></select>
+      </div>
+      <progress id="progress" value="0" max="840" aria-label="当天模拟进度"></progress>
+      <div class="time-range"><span>08:00</span><span>22:00</span></div>
+    </section>
+
+    <section class="totals" aria-label="全馆座位统计">
+      <div><span>总座位</span><strong id="capacity">1,809</strong></div>
+      <div><span>在座人数</span><strong id="occupied">0</strong></div>
+      <div><span>可用座位</span><strong id="available">1,809</strong></div>
+      <div><span>已分配待签到</span><strong id="assigned">0</strong></div>
+    </section>
+
+    <div class="workspace">
+      <section class="board panel" aria-labelledby="board-title">
+        <header class="panel-head">
+          <h2 id="board-title">楼层座位图</h2>
+          <div class="legend" aria-label="座位状态">
+            <span><i class="available"></i>空闲</span>
+            <span><i class="occupied"></i>在座</span>
+            <span><i class="assigned"></i>已分配</span>
+          </div>
+        </header>
+        <nav id="floors" class="floor-list" aria-label="楼层"></nav>
+        <p id="directions" class="chart-note" hidden></p>
+        <div class="zones" id="zones"></div>
+        <section class="map-section" aria-labelledby="zone-title">
+          <header>
+            <h3 id="zone-title">选择分区查看座位</h3>
+            <span id="zone-summary"></span>
+          </header>
+          <label class="filter">突出显示可用座位
+            <select id="feature"><option value="">全部</option><option value="window">靠窗</option>
+            <option value="aisle">靠过道</option><option value="cubicle">隔间</option>
+            <option value="restroom">近卫生间</option><option value="power">有电源</option><option value="no_power">无电源</option></select>
+          </label>
+          <div id="shelf-guide" hidden></div>
+          <div id="seat-map" class="seat-map" aria-label="分区座位"></div>
+          <div class="seat-detail">
+            <p id="seat-detail">点击座位可查看编号和状态。</p>
+            <button type="button" id="assign-seat" disabled>分配此座</button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="side" aria-label="人流与座位分配">
+        <section class="panel">
+          <header class="panel-head"><h2>在座人数</h2><span id="tick-count"></span></header>
+          <canvas id="chart" aria-label="当天模拟在座人数曲线"></canvas>
+          <div class="chart-note"><span>午餐</span><span>晚餐</span><p>阴影表示模拟饭点</p></div>
+          <div class="flows" aria-label="最近五分钟的人流">
+            <div><span>近 5 分钟入馆</span><strong id="arrivals">0</strong></div>
+            <div><span>离馆</span><strong id="departures">0</strong></div>
+            <div><span>换区</span><strong id="moves">0</strong></div>
+          </div>
+        </section>
+
+        <section class="panel assignment">
+          <header class="panel-head"><h2>模拟分配</h2></header>
+          <form id="assign-form">
+            <label>人数 <input id="people" type="number" min="1" step="1" value="2" required></label>
+            <label class="scope"><input id="same-zone" type="checkbox" checked> 仅当前分区</label>
+            <button id="assign-group" type="submit" class="primary" disabled>分配座位</button>
+          </form>
+          <p id="notice" role="status"></p>
+          <ul id="assignments" aria-label="分配记录"></ul>
+        </section>
+      </aside>
+    </div>
+    <p class="footnote">楼层容量采用公开参考值。分区容量、座号、座位属性、作息影响和人流均为模拟设置。</p>
+  </main>
+</body>
+</html>
